@@ -46,6 +46,10 @@ prix_jour;jeudi;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE;valthorens;;349;;;
 prix_jour;vendredi;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE;valthorens;;349;;;
 prix_jour;2026-12-26;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;450;550;500;
 prix_jour;2027-01-02;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;450;550;500;
+prix_jour;2027-02-07;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;290;350;330;
+prix_jour;2027-02-14;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;290;350;330;
+prix_jour;2027-02-21;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;290;350;330;
+prix_jour;2027-02-28;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;290;350;330;
 supplement_rehausseur;0;€ (0 = gratuit)
 supplement_siege_enfant;0;€
 supplement_siege_bebe;5;€
