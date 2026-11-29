@@ -17,7 +17,7 @@ const { chargerTarifs } = require('./_tarifs');
 const DEST_SKI = ['courchevel','meribel','valthorens','menuires','tignes','valdisere','lesarcs','laplagne','rosiere','valmorel','megeve','chamonix','alpedhuez','deuxalpes','serrechevalier'];
 
 // Nombre max de passagers par véhicule (index du tableau de prix)
-const MAX_PAX = { 0: 3, 1: 7, 2: 7, 3: 8, 4: 50, 5: 16, 6: 15, 7: 21, 8: 14 }; // 5 = 2 vans éco ; 6 = 2 vans Mercedes ; 7 = 3 V-Class ; 8 = 2 V-Class
+const MAX_PAX = { 0: 3, 1: 8, 2: 7, 3: 8, 4: 50, 5: 16, 6: 15, 7: 21, 8: 14 }; // 5 = 2 vans éco ; 6 = 2 vans Mercedes ; 7 = 3 V-Class ; 8 = 2 V-Class
 
 // Prix d'UN trajet (aller simple) à une date donnée :
 // samedi = colonne « samedi » (+ majoration les samedis de vacances, vers les stations) ; autres jours = colonne « semaine »
