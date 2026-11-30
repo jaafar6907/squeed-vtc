@@ -14,12 +14,18 @@ samedi_vacances;2027-02-20;
 samedi_vacances;2027-02-27;
 samedi_vacances;2027-03-06;
 # prix_jour;date (ou un jour : dimanche = tous les dimanches);départs;destinations;Berline;Van Éco;V-Class;Vito;Sprinter (ALLER SIMPLE ; case vide = prix habituel du samedi)
-prix_jour;2026-12-05;LYS PARTDIEU;alpedhuez deuxalpes;250;340;375;365;
-prix_jour;2026-12-05;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;200;250;275;265;
-prix_jour;2026-12-05;CMF_AIR CMF_TRAIN;alpedhuez deuxalpes;240;255;285;275;
-prix_jour;2026-12-12;LYS PARTDIEU;alpedhuez deuxalpes;250;340;375;365;
-prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;200;250;275;265;
-prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;alpedhuez deuxalpes;240;255;285;275;
+prix_jour;2026-12-05;LYS PARTDIEU;deuxalpes;288;391;431;420;
+prix_jour;2026-12-05;GNB_AIR GNB_TRAIN;deuxalpes;230;288;316;305;
+prix_jour;2026-12-05;CMF_AIR CMF_TRAIN;deuxalpes;276;293;328;316;
+prix_jour;2026-12-05;LYS PARTDIEU;alpedhuez;250;340;375;365;
+prix_jour;2026-12-05;GNB_AIR GNB_TRAIN;alpedhuez;200;250;275;265;
+prix_jour;2026-12-05;CMF_AIR CMF_TRAIN;alpedhuez;240;255;285;275;
+prix_jour;2026-12-12;LYS PARTDIEU;deuxalpes;288;391;431;420;
+prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;deuxalpes;230;288;316;305;
+prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;deuxalpes;276;293;328;316;
+prix_jour;2026-12-12;LYS PARTDIEU;alpedhuez;250;340;375;365;
+prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;alpedhuez;200;250;275;265;
+prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;alpedhuez;240;255;285;275;
 prix_jour;2026-12-19;LYS PARTDIEU;alpedhuez deuxalpes;250;340;375;365;
 prix_jour;2026-12-19;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;200;250;275;265;
 prix_jour;2026-12-19;CMF_AIR CMF_TRAIN;alpedhuez deuxalpes;240;255;285;275;
@@ -61,6 +67,8 @@ supplement_siege_bebe;5;€
 supplement_support_ski;20;€
 supplement_velo;18;€
 supplement_fauteuil_roulant;0;€
+remise_jour;2026-12-05;15;deuxalpes
+remise_jour;2026-12-12;15;deuxalpes
 remise_jour;2027-03-20;20;alpedhuez deuxalpes
 remise_jour;2027-03-27;20;alpedhuez deuxalpes
 ajout_jour;2026-12-27;80
