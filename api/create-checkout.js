@@ -29,7 +29,16 @@ function groupeVclass(R, dep, dest) {
 function ajoutJour(R, dateISO, dest, dep) {
   return (R.ajouts || []).filter((x) => x.date === dateISO && (!x.dests.length || x.dests.includes(dest)) && (!x.departs.length || x.departs.includes(dep))).reduce((s, x) => s + x.eur, 0);
 }
+// Prix minimum certains jours (regles.csv, lignes prix_min_jour) : le prix ne descend jamais en dessous
 function prixTrajet(ligne, veh, dateISO, dest, R, dep) {
+  const p = prixTrajetBrut(ligne, veh, dateISO, dest, R, dep);
+  if (p === null || !(veh >= 0 && veh <= 4) || !/^\d{4}-\d{2}-\d{2}$/.test(dateISO || '')) return p;
+  const q = dateISO.split('-'), jour = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][new Date(+q[0], +q[1] - 1, +q[2]).getDay()];
+  const m = (R.prixMin || []).find((x) => (x.date === dateISO || x.date === jour || (x.date.includes('..') && dateISO >= x.date.split('..')[0] && dateISO <= x.date.split('..')[1]))
+    && (!x.departs.length || x.departs.includes(dep)) && (!x.dests.length || x.dests.includes(dest)));
+  return m && m.prix[veh] && p < m.prix[veh] ? m.prix[veh] : p;
+}
+function prixTrajetBrut(ligne, veh, dateISO, dest, R, dep) {
   var SD = false;
   // Jours « sur devis » (regles.csv, lignes sur_devis_jour) : pas de réservation en ligne ce jour-là
   if (/^\d{4}-\d{2}-\d{2}$/.test(dateISO || '')) {
