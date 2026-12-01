@@ -152,15 +152,25 @@ function calculerPrix(calc) {
   const aller = prixTrajet(ligne, veh, date, dest, R, dep);
   if (aller === null) return { erreur: 'trajet_sur_devis' };
   // Créneau horaire imposé certains jours (regles.csv, lignes horaire_jour), ex. retours du festival entre 00:00 et 04:00
-  const heureOk = (d, a, jour, h) => {
-    const regle = (R.horaires || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
+  const regleH = (d, a, jour) => (R.horaires || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
       && (!x.departs.length || x.departs.includes(d)) && (!x.dests.length || x.dests.includes(a)));
+  // Majoration de nuit (regles.csv : majoration_nuit / nuit_debut / nuit_fin) selon l'heure de prise en charge,
+  // sauf sur les trajets qui ont un créneau horaire imposé (ex. retours de nuit du festival, prix déjà prévus pour la nuit)
+  const N = R.nuit || {};
+  const nuit = (prix, d, a, jour, h) => {
+    const t = String(h || '').replace('h', ':');
+    if (!N.pct || !/^\d{2}:\d{2}$/.test(t) || regleH(d, a, jour)) return 0;
+    const dedans = N.de > N.a ? (t >= N.de || t < N.a) : (t >= N.de && t < N.a);
+    return dedans ? Math.round(prix * N.pct) / 100 : 0;
+  };
+  const heureOk = (d, a, jour, h) => {
+    const regle = regleH(d, a, jour);
     if (!regle) return true;
     const t = String(h || '').replace('h', ':');
     return /^\d{2}:\d{2}$/.test(t) && t >= regle.de && t <= regle.a;
   };
   if (!heureOk(dep, dest, date, calc.heure)) return { erreur: 'horaire_hors_creneau' };
-  let base = aller;
+  let base = aller + nuit(aller, dep, dest, date, calc.heure);
   if (retour) {
     // Le retour est calculé à SA date (samedi ou semaine) ; sans date de retour, on prend celle de l'aller
     const dateRet = /^\d{4}-\d{2}-\d{2}$/.test(calc.dateret || '') ? calc.dateret : date;
@@ -171,7 +181,7 @@ function calculerPrix(calc) {
     const ret = inverse ? prixTrajet(PRIX[rDep][rDest], veh, dateRet, rDest, R, rDep) : prixTrajet(ligne, veh, dateRet, dest, R, dep);
     if (ret === null) return { erreur: 'trajet_sur_devis' };
     if (!(inverse ? heureOk(rDep, rDest, dateRet, calc.heureRet) : heureOk(dep, dest, dateRet, calc.heureRet))) return { erreur: 'horaire_hors_creneau' };
-    base += ret;
+    base += ret + (inverse ? nuit(ret, rDep, rDest, dateRet, calc.heureRet) : nuit(ret, dep, dest, dateRet, calc.heureRet));
   }
 
   const extras = Array.isArray(calc.extras) ? calc.extras : [];
@@ -316,7 +326,6 @@ async function handler(req, res) {
         vol: meta(data.vol),
         adresse: meta(data.adresse),
         equipements: meta(data.equipements),
-        bagages: meta(data.bagages),
         pays: meta(data.pays),
         langue: en ? 'en' : 'fr',
         source: fromSki ? 'ski.squeed.fr' : 'squeed.fr',
