@@ -87,6 +87,7 @@ prix_min_jour;2027-02-27;;;;;;;
 prix_min_jour;2027-03-06;;;;;;;
 prix_min_jour;samedi;GNB_AIR GNB_TRAIN CMF_AIR CMF_TRAIN;alpedhuez deuxalpes oisans;;350;430;390;
 prix_min_jour;samedi;;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;450;550;500;
+prix_min_jour;dimanche;GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;400;450;430;
 remise_jour;2026-12-26;35;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;CMF_AIR CMF_TRAIN
 remise_jour;2027-01-02;35;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;CMF_AIR CMF_TRAIN
 remise_jour;2026-12-26;25;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier
