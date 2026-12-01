@@ -31,6 +31,12 @@ function ajoutJour(R, dateISO, dest, dep) {
 }
 // Prix minimum certains jours (regles.csv, lignes prix_min_jour) : le prix ne descend jamais en dessous
 function prixTrajet(ligne, veh, dateISO, dest, R, dep) {
+  // Berline : même prix que le Van Éco (toutes les règles du jour comprises), sauf samedis montagne sans berline (regles.csv)
+  if (veh === 0) {
+    const SB = R.sansBerline || {};
+    if (SB.debut && SB.fin && dateISO >= SB.debut && dateISO <= SB.fin && new Date(dateISO + 'T12:00:00Z').getUTCDay() === 6 && DEST_SKI.includes(dest)) return null;
+    return prixTrajet(ligne, 1, dateISO, dest, R, dep);
+  }
   const p = prixTrajetBrut(ligne, veh, dateISO, dest, R, dep);
   if (p === null || !(veh >= 0 && veh <= 4) || !/^\d{4}-\d{2}-\d{2}$/.test(dateISO || '')) return p;
   const q = dateISO.split('-'), jour = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][new Date(+q[0], +q[1] - 1, +q[2]).getDay()];
@@ -141,7 +147,6 @@ function calculerPrix(calc) {
   if (!PRIX[dep] || !PRIX[dep][dest]) return { erreur: 'trajet_sur_devis' };
   const ligne = PRIX[dep][dest];
   if (!(veh in MAX_PAX)) return { erreur: 'vehicule_inconnu' };
-  if (veh === 0) return { erreur: 'vehicule_inconnu' }; // berline retirée de la flotte
   if (pax < 1 || pax > MAX_PAX[veh]) return { erreur: 'trop_de_passagers' };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return { erreur: 'date_invalide' };
 
