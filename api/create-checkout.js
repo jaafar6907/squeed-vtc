@@ -316,6 +316,7 @@ async function handler(req, res) {
         vol: meta(data.vol),
         adresse: meta(data.adresse),
         equipements: meta(data.equipements),
+        bagages: meta(data.bagages),
         pays: meta(data.pays),
         langue: en ? 'en' : 'fr',
         source: fromSki ? 'ski.squeed.fr' : 'squeed.fr',
