@@ -61,6 +61,8 @@ prix_jour;mardi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes 
 prix_jour;mercredi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;275;295;285;
 prix_jour;jeudi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;275;295;285;
 prix_jour;vendredi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;275;295;285;
+prix_jour;2026-12-26;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;490;450;
+prix_jour;2027-01-02;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;490;450;
 supplement_rehausseur;0;€ (0 = gratuit)
 supplement_siege_enfant;0;€
 supplement_siege_bebe;5;€
