@@ -14,16 +14,16 @@ samedi_vacances;2027-02-20;
 samedi_vacances;2027-02-27;
 samedi_vacances;2027-03-06;
 # prix_jour;date (ou un jour : dimanche = tous les dimanches);départs;destinations;Berline;Van Éco;V-Class;Vito;Sprinter (ALLER SIMPLE ; case vide = prix habituel du samedi)
-prix_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;deuxalpes;400;400;431;420;
+prix_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;deuxalpes;400;400;495;450;
 prix_jour;2026-12-05;GNB_AIR GNB_TRAIN;deuxalpes;230;288;316;305;
 prix_jour;2026-12-05;CMF_AIR CMF_TRAIN;deuxalpes;276;293;328;316;
-prix_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;alpedhuez;400;400;375;365;
+prix_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;alpedhuez;400;400;495;450;
 prix_jour;2026-12-05;GNB_AIR GNB_TRAIN;alpedhuez;200;250;275;265;
 prix_jour;2026-12-05;CMF_AIR CMF_TRAIN;alpedhuez;240;255;285;275;
-prix_jour;2026-12-12;LYS PARTDIEU;deuxalpes;288;391;431;420;
+prix_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;deuxalpes;400;400;495;450;
 prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;deuxalpes;230;288;316;305;
 prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;deuxalpes;276;293;328;316;
-prix_jour;2026-12-12;LYS PARTDIEU;alpedhuez;250;340;375;365;
+prix_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez;400;400;495;450;
 prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;alpedhuez;200;250;275;265;
 prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;alpedhuez;240;255;285;275;
 prix_jour;2026-12-19;LYS PARTDIEU;alpedhuez deuxalpes;250;340;375;365;
@@ -75,7 +75,8 @@ remise_jour;2027-03-20;20;alpedhuez deuxalpes
 remise_jour;2027-03-27;20;alpedhuez deuxalpes
 prix_min_jour;2026-12-27;GVA LYS GNB_AIR CMF_AIR BRON BRON_AIR;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;400;470;450;
 prix_min_jour;2027-01-03;GVA LYS GNB_AIR CMF_AIR BRON BRON_AIR;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez deuxalpes serrechevalier;;400;470;450;
-prix_min_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;alpedhuez deuxalpes;;;550;500;
+prix_min_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;alpedhuez deuxalpes;;;;;
+prix_min_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez deuxalpes;;;;;
 prix_min_jour;2026-12-19;;;;;;;
 prix_min_jour;2026-12-26;;;;;;;
 prix_min_jour;2027-01-02;;;;;;;
