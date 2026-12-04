@@ -175,7 +175,12 @@ function calculerPrix(calc) {
     return /^\d{2}:\d{2}$/.test(t) && t >= regle.de && t <= regle.a;
   };
   if (!heureOk(dep, dest, date, calc.heure)) return { erreur: 'horaire_hors_creneau' };
-  let base = aller + nuit(aller, dep, dest, date, calc.heure);
+  // Réservation le jour même (regles.csv : majoration_jour_meme / jour_meme_jours) : sur l'ALLER seulement, jamais sur le retour
+  const JM = R.jourMeme || {};
+  const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+  const jourSemaine = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][new Date(date + 'T12:00:00Z').getUTCDay()];
+  const jourMeme = JM.pct && date === aujourdhui && (JM.jours || []).includes(jourSemaine) ? Math.round(aller * JM.pct) / 100 : 0;
+  let base = aller + jourMeme + nuit(aller, dep, dest, date, calc.heure);
   if (retour) {
     // Le retour est calculé à SA date (samedi ou semaine) ; sans date de retour, on prend celle de l'aller
     const dateRet = /^\d{4}-\d{2}-\d{2}$/.test(calc.dateret || '') ? calc.dateret : date;
