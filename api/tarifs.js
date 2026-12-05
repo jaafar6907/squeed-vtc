@@ -21,6 +21,7 @@ module.exports = function handler(req, res) {
       horaires: t.regles.horaires || [],
       nuit: { pct: (t.regles.nuit || {}).pct / 100 || 0, de: (t.regles.nuit || {}).de || '20:00', a: (t.regles.nuit || {}).a || '06:00' }, // majoration de nuit
       jourMeme: { pct: ((t.regles.jourMeme || {}).pct || 0) / 100, jours: (t.regles.jourMeme || {}).jours || [] }, // réservation le jour même (aller seulement)
+      acompte: (t.regles.acompte || 30) / 100, // part du prix payée en ligne si le client choisit l'acompte
       prixMin: t.regles.prixMin || [],     // prix minimum certains jours (lignes prix_min_jour)   // créneaux de prise en charge imposés (lignes horaire_jour)   // jours sans prix en ligne (lignes sur_devis_jour)
       remises: t.regles.remises.map((x) => ({ date: x.date, pct: x.pct / 100, dests: x.dests, departs: x.departs })),
       supplements: t.regles.supplements,
