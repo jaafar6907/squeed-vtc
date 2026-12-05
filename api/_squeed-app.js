@@ -18,7 +18,9 @@ async function envoyerVersSqueedApp(r) {
     body: JSON.stringify({
       sessionId: r.session.id,
       meta: r.meta || {},
-      amount: r.amount,
+      amount: r.amount, // montant payé en ligne (centimes)
+      prix_total: r.meta && r.meta.prix_total ? Math.round(parseFloat(r.meta.prix_total) * 100) : r.amount, // centimes
+      reste_a_payer: r.meta && r.meta.reste_a_payer ? Math.round(parseFloat(r.meta.reste_a_payer) * 100) : 0, // à encaisser par le chauffeur (centimes)
       email: r.email || '',
       telephone,
     }),
