@@ -21,6 +21,8 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({
       metadata: r.meta,
       amount_total: r.amount,
+      // Prix total du transfert (= montant payé, sauf en cas d'acompte) : utilisé comme valeur de conversion Google Ads
+      prix_total: r.meta && r.meta.prix_total ? Math.round(parseFloat(r.meta.prix_total) * 100) : r.amount,
       customer_email: r.email,
     });
   } catch (err) {
