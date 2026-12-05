@@ -44,7 +44,7 @@ function chargerTarifs() {
   if (prix.BRON_AIR && !prix.BRON) prix.BRON = prix.BRON_AIR;
   if (prix.BRON && !prix.BRON_AIR) prix.BRON_AIR = prix.BRON;
 
-  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
+  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, acompte: 30, prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
     dispo: { vclass_heure: 80, vclass_journee: 890, velar_heure: 120, heures_min: 2, heures_max: 12 }, supplements: [0, 0, 5, 20, 18, 0] };
   const SUPP = ['supplement_rehausseur', 'supplement_siege_enfant', 'supplement_siege_bebe',
     'supplement_support_ski', 'supplement_velo', 'supplement_fauteuil_roulant'];
@@ -107,6 +107,8 @@ function chargerTarifs() {
       else if (cle === 'majoration_nuit') r.nuit.pct = parseFloat(String(val).replace(',', '.')) || 0;
       else if ((cle === 'nuit_debut' || cle === 'nuit_fin') && /^\d{1,2}[:h]\d{2}$/.test(String(val).trim())) r.nuit[cle === 'nuit_debut' ? 'de' : 'a'] = String(val).trim().replace('h', ':').padStart(5, '0');
       // Réservation le jour même : majoration_jour_meme;20 (en %, 0 = aucune) / jour_meme_jours;samedi (jours concernés, séparés par des espaces)
+      // Acompte payé en ligne (en % du prix total ; 100 = paiement complet seulement) : acompte_pourcent;30
+      else if (cle === 'acompte_pourcent') { const v = parseFloat(String(val).replace(',', '.')); if (v > 0 && v <= 100) r.acompte = v; }
       else if (cle === 'majoration_jour_meme') r.jourMeme.pct = parseFloat(String(val).replace(',', '.')) || 0;
       else if (cle === 'jour_meme_jours') r.jourMeme.jours = String(val || '').toLowerCase().split(/[\s,|]+/).filter(Boolean);
       else if (cle === 'samedi_vacances' && /^\d{4}-\d{2}-\d{2}$/.test(val)) r.samedis.push(val);
