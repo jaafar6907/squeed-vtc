@@ -63,6 +63,7 @@ h1 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
       contact: 'Une question ? <a href="https://wa.me/33629392631">WhatsApp</a> ou <a href="tel:+33629392631">+33 6 29 39 26 31</a>',
       trajet: 'Trajet', vehicule: 'Véhicule', date: 'Date', heure: 'Heure', retour: 'Retour', vol: 'Vol / train',
       adresse: 'Dépose', equip: 'Équipements', pax: 'Passagers', total: 'Total payé',
+      prixTotal: 'Prix total', acompte: 'Acompte payé', reste: 'À régler au chauffeur le jour J',
       merci: 'Merci pour votre réservation !', ok: 'Paiement reçu avec succès. Merci !'
     },
     en: {
@@ -75,6 +76,7 @@ h1 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
       contact: 'Any question? <a href="https://wa.me/33629392631">WhatsApp</a> or <a href="tel:+33629392631">+33 6 29 39 26 31</a>',
       trajet: 'Route', vehicule: 'Vehicle', date: 'Date', heure: 'Time', retour: 'Return', vol: 'Flight / train',
       adresse: 'Drop-off', equip: 'Extras', pax: 'Passengers', total: 'Total paid',
+      prixTotal: 'Total price', acompte: 'Deposit paid', reste: 'Balance payable to your driver',
       merci: 'Thank you for your booking!', ok: 'Payment received. Thank you!'
     }
   };
@@ -130,11 +132,16 @@ h1 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
         row(t.adresse, m.adresse) +
         row(t.equip, m.equipements) +
         row(t.pax, m.pax) +
-        '<div class="recap-row recap-total">' + t.total + ' <span>EUR ' + (data.amount_total ? (data.amount_total / 100).toFixed(2) : '—') + '</span></div>';
-      sendConversion(data.amount_total);
+        (m.paiement === 'acompte'
+          ? row(t.prixTotal, 'EUR ' + (m.prix_total || '—')) +
+            '<div class="recap-row recap-total">' + t.acompte + ' <span>EUR ' + (data.amount_total ? (data.amount_total / 100).toFixed(2) : '—') + '</span></div>' +
+            '<div class="recap-row">' + t.reste + ' <span>EUR ' + esc(m.reste_a_payer || '—') + '</span></div>'
+          : '<div class="recap-row recap-total">' + t.total + ' <span>EUR ' + (data.amount_total ? (data.amount_total / 100).toFixed(2) : '—') + '</span></div>');
+      // Google Ads : valeur = prix TOTAL de la réservation (même si le client n'a payé que l'acompte)
+      sendConversion(data.prix_total || data.amount_total);
     } else {
       recap.innerHTML = '<div class="recap-row">' + t.ok + '</div>';
-      sendConversion(data && data.amount_total);
+      sendConversion(data && (data.prix_total || data.amount_total));
     }
   } catch (e) {
     recap.innerHTML = '<div class="recap-row">' + t.ok + '</div>';
