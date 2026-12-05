@@ -268,6 +268,13 @@ async function handler(req, res) {
       return res.status(409).json({ error: M.prix_change });
     }
 
+    // Acompte : le client paie une partie en ligne (30 % par défaut, regles.csv acompte_pourcent), le reste au chauffeur le jour J
+    const pctAcompte = chargerTarifs().regles.acompte || 30;
+    const avecAcompte = data.paiement === 'acompte' && pctAcompte < 100;
+    const aPayer = avecAcompte ? Math.round(montant * pctAcompte) / 100 : montant;
+    const reste = Math.round((montant - aPayer) * 100) / 100;
+    const eur2 = (n) => n.toFixed(2);
+
     const modeLabel = mode || (en ? 'One way' : 'Aller simple');
     const horaireStr = horaire ? ` ${horaire}` : '';
     const horaireRetourStr = horaireRetour ? ` ${horaireRetour}` : '';
@@ -306,10 +313,13 @@ async function handler(req, res) {
         price_data: {
           currency: 'eur',
           product_data: {
-            name: en ? 'Private transfer — Squeed' : 'Transfert VTC — Squeed',
-            description: ((nomComplet ? nomComplet + ' | ' : '') + descriptionLine).slice(0, 1000),
+            name: avecAcompte
+              ? (en ? `Private transfer — Squeed · ${pctAcompte}% deposit (total EUR ${eur2(montant)})` : `Transfert VTC — Squeed · acompte ${pctAcompte} % (total ${eur2(montant)} €)`)
+              : (en ? 'Private transfer — Squeed' : 'Transfert VTC — Squeed'),
+            description: ((avecAcompte ? (en ? `Balance EUR ${eur2(reste)} payable to your driver on the day | ` : `Reste ${eur2(reste)} € à régler au chauffeur le jour du trajet | `) : '')
+              + (nomComplet ? nomComplet + ' | ' : '') + descriptionLine).slice(0, 1000),
           },
-          unit_amount: Math.round(montant * 100),
+          unit_amount: Math.round(aPayer * 100),
         },
         quantity: 1,
       }],
@@ -340,6 +350,12 @@ async function handler(req, res) {
         langue: en ? 'en' : 'fr',
         source: fromSki ? 'ski.squeed.fr' : 'squeed.fr',
         prix_verifie: 'oui',
+        // Paiement : 'acompte' (le reste est payé au chauffeur) ou 'total'
+        paiement: avecAcompte ? 'acompte' : 'total',
+        prix_total: eur2(montant),
+        montant_paye: eur2(aPayer),
+        reste_a_payer: eur2(reste),
+        acompte_pourcent: avecAcompte ? String(pctAcompte) : '',
       },
       success_url: `https://reservation.squeed.fr/confirmation.html?session_id={CHECKOUT_SESSION_ID}&lang=${en ? 'en' : 'fr'}`,
       cancel_url: /^https:\/\/(ski\.|www\.)?squeed\.fr\//.test(data.pageRetour || '') ? String(data.pageRetour).slice(0, 300)
