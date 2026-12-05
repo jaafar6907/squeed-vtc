@@ -26,6 +26,8 @@ const T = {
     mode: 'Mode', depart: 'Départ', destination: 'Destination', date: 'Date aller', heure: 'Heure de prise en charge',
     retour: 'Date retour', heureRetour: 'Heure retour', vol: 'Vol / train', adresse: 'Adresse de dépose',
     equip: 'Équipements', pax: 'Passagers', vehicule: 'Véhicule', paid: 'Montant réglé',
+    acompte: (p) => `Acompte réglé (${p} %)`, total: 'Prix total du transfert', reste: 'Reste à régler au chauffeur',
+    resteNote: 'Le reste est à régler directement au chauffeur le jour du trajet (carte bancaire ou espèces).',
     question: 'Une question ?', subject: (m) => `✓ Confirmation — ${m.depart} → ${m.destination}`,
     recapTitle: 'RÉCAPITULATIF DE RÉSERVATION — SQUEED VTC', client: 'Client', trajet: 'Trajet', paiement: 'Paiement',
     nom: 'Prénom / Nom', tel: 'Téléphone', statut: 'Statut', confirme: 'Confirmé ✓', fichier: 'reservation-squeed.txt',
@@ -39,11 +41,33 @@ const T = {
     mode: 'Trip', depart: 'From', destination: 'To', date: 'Date', heure: 'Pick-up time',
     retour: 'Return date', heureRetour: 'Return pick-up time', vol: 'Flight / train', adresse: 'Drop-off address',
     equip: 'Extras', pax: 'Passengers', vehicule: 'Vehicle', paid: 'Amount paid',
+    acompte: (p) => `Deposit paid (${p}%)`, total: 'Total transfer price', reste: 'Balance payable to your driver',
+    resteNote: 'The balance is paid directly to your driver on the day of your transfer (card or cash).',
     question: 'Any question?', subject: (m) => `✓ Booking confirmed — ${m.depart} → ${m.destination}`,
     recapTitle: 'BOOKING SUMMARY — SQUEED', client: 'Customer', trajet: 'Trip', paiement: 'Payment',
     nom: 'Name', tel: 'Phone', statut: 'Status', confirme: 'Confirmed ✓', fichier: 'squeed-booking.txt',
   },
 };
+
+// Montants : acompte ou paiement complet. Renvoie les lignes [libellé, montant] à afficher.
+function lignesMontants(meta, amount, t) {
+  const paye = (amount / 100).toFixed(2);
+  if (meta.paiement !== 'acompte') return [[t.paid, paye + ' €']];
+  return [
+    [t.total, (meta.prix_total || paye) + ' €'],
+    [t.acompte(meta.acompte_pourcent || '30'), paye + ' €'],
+    [t.reste, (meta.reste_a_payer || '0.00') + ' €'],
+  ];
+}
+function blocMontantsHTML(meta, amount, t) {
+  const l = lignesMontants(meta, amount, t);
+  const rows = l.map(([lab, val], i) => {
+    const fort = (meta.paiement === 'acompte' && i === 2) || (meta.paiement !== 'acompte');
+    return `<tr><td style="padding:12px 20px;color:#fff;${i ? 'border-top:1px solid rgba(255,255,255,0.12);' : ''}">${esc(lab)}</td><td style="padding:12px 20px;text-align:right;color:#c9a84c;font-size:${fort ? 22 : 16}px;font-weight:700;${i ? 'border-top:1px solid rgba(255,255,255,0.12);' : ''}">${esc(val)}</td></tr>`;
+  }).join('');
+  const note = meta.paiement === 'acompte' ? `<p style="margin:10px 0 0;color:#666;font-size:13px;line-height:1.5;">${esc(t.resteNote)}</p>` : '';
+  return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#1a1a2e;border-radius:8px;">${rows}</table>${note}`;
+}
 
 // Lignes du trajet, dans l'ordre, sans les champs vides
 function lignesTrajet(meta, t) {
@@ -70,8 +94,7 @@ function lignesHTML(lignes) {
 }
 
 function recapTexte(meta, amount, email, telephone, t) {
-  const montant = (amount / 100).toFixed(2);
-  const pad = (s) => (s + '                          ').slice(0, 26);
+  const pad = (s) => (s + '                                  ').slice(0, 32);
   const trajet = lignesTrajet(meta, t).map(([l, v]) => `${pad(l)}: ${v}`).join('\n');
   return `
 ${t.recapTitle}
@@ -88,7 +111,7 @@ ${trajet}
 
 ${t.paiement}
 --------
-${pad(t.paid)}: ${montant} €
+${lignesMontants(meta, amount, t).map(([l, v]) => `${pad(l)}: ${v}`).join('\n')}
 ${pad(t.statut)}: ${t.confirme}
 ==========================================
 Squeed — reservation@squeed.fr — +33 6 29 39 26 31
@@ -97,15 +120,13 @@ Squeed — reservation@squeed.fr — +33 6 29 39 26 31
 
 function emailClientHTML(meta, amount, lang) {
   const t = T[lang];
-  const montant = (amount / 100).toFixed(2);
   const annee = new Date().getFullYear();
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:40px 0;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);"><tr><td style="background:#1a1a2e;padding:32px 40px;text-align:center;"><h1 style="margin:0;color:#fff;font-size:24px;letter-spacing:2px;">SQUEED</h1><p style="margin:8px 0 0;color:#c9a84c;font-size:13px;">${t.tagline}</p></td></tr><tr><td style="padding:32px 40px 16px;text-align:center;"><div style="display:inline-block;background:#e8f5e9;border-radius:50px;padding:10px 24px;"><span style="color:#2e7d32;font-weight:700;">${t.badge}</span></div><h2 style="margin:20px 0 4px;color:#1a1a2e;">${esc(t.hello(meta.prenom || ''))}</h2><p style="margin:0;color:#666;">${t.intro}</p></td></tr><tr><td style="padding:16px 40px;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;overflow:hidden;"><tr style="background:#1a1a2e;"><td colspan="2" style="padding:12px 16px;color:#c9a84c;font-size:12px;font-weight:700;">${t.details}</td></tr>${lignesHTML(lignesTrajet(meta, t))}</table></td></tr><tr><td style="padding:16px 40px;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#1a1a2e;border-radius:8px;"><tr><td style="padding:16px 20px;color:#fff;">${t.paid}</td><td style="padding:16px 20px;text-align:right;color:#c9a84c;font-size:22px;font-weight:700;">${montant} €</td></tr></table></td></tr><tr><td style="padding:16px 40px 32px;text-align:center;"><p style="color:#666;font-size:13px;margin:0;">${t.question}</p><p style="margin:4px 0 0;"><a href="mailto:reservation@squeed.fr" style="color:#1a1a2e;font-weight:700;">reservation@squeed.fr</a> · <a href="https://wa.me/33629392631" style="color:#1a1a2e;font-weight:700;">WhatsApp +33 6 29 39 26 31</a></p></td></tr><tr><td style="background:#f0f0f0;padding:16px 40px;text-align:center;"><p style="margin:0;color:#999;font-size:12px;">© ${annee} Squeed</p></td></tr></table></td></tr></table></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:40px 0;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);"><tr><td style="background:#1a1a2e;padding:32px 40px;text-align:center;"><h1 style="margin:0;color:#fff;font-size:24px;letter-spacing:2px;">SQUEED</h1><p style="margin:8px 0 0;color:#c9a84c;font-size:13px;">${t.tagline}</p></td></tr><tr><td style="padding:32px 40px 16px;text-align:center;"><div style="display:inline-block;background:#e8f5e9;border-radius:50px;padding:10px 24px;"><span style="color:#2e7d32;font-weight:700;">${t.badge}</span></div><h2 style="margin:20px 0 4px;color:#1a1a2e;">${esc(t.hello(meta.prenom || ''))}</h2><p style="margin:0;color:#666;">${t.intro}</p></td></tr><tr><td style="padding:16px 40px;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;overflow:hidden;"><tr style="background:#1a1a2e;"><td colspan="2" style="padding:12px 16px;color:#c9a84c;font-size:12px;font-weight:700;">${t.details}</td></tr>${lignesHTML(lignesTrajet(meta, t))}</table></td></tr><tr><td style="padding:16px 40px;">${blocMontantsHTML(meta, amount, t)}</td></tr><tr><td style="padding:16px 40px 32px;text-align:center;"><p style="color:#666;font-size:13px;margin:0;">${t.question}</p><p style="margin:4px 0 0;"><a href="mailto:reservation@squeed.fr" style="color:#1a1a2e;font-weight:700;">reservation@squeed.fr</a> · <a href="https://wa.me/33629392631" style="color:#1a1a2e;font-weight:700;">WhatsApp +33 6 29 39 26 31</a></p></td></tr><tr><td style="background:#f0f0f0;padding:16px 40px;text-align:center;"><p style="margin:0;color:#999;font-size:12px;">© ${annee} Squeed</p></td></tr></table></td></tr></table></body></html>`;
 }
 
 // L'e-mail que TU reçois reste en français, avec toutes les infos
 function emailAdminHTML(meta, amount, email, telephone) {
   const t = T.fr;
-  const montant = (amount / 100).toFixed(2);
   const client = lignesHTML([
     ['Nom', `${meta.prenom || ''} ${meta.nom || ''}`],
     ['Email', email],
@@ -113,7 +134,7 @@ function emailAdminHTML(meta, amount, email, telephone) {
     ['Pays', meta.pays],
   ].filter(([, v]) => v && String(v).trim()));
   const site = meta.source === 'ski.squeed.fr' ? '🇬🇧 ski.squeed.fr (client anglophone)' : 'squeed.fr';
-  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:40px 0;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;"><tr><td style="background:#c0392b;padding:24px 40px;"><h1 style="margin:0;color:#fff;font-size:20px;">🚨 Nouvelle réservation reçue</h1><p style="margin:6px 0 0;color:#fde2e2;font-size:13px;">Via ${site}</p></td></tr><tr><td style="padding:24px 40px;"><h3 style="margin:0 0 16px;color:#1a1a2e;">Client</h3><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;">${client}</table><h3 style="margin:20px 0 16px;color:#1a1a2e;">Trajet</h3><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;">${lignesHTML(lignesTrajet(meta, t))}</table><table width="100%" cellpadding="0" cellspacing="0" style="background:#1a1a2e;border-radius:8px;margin-top:20px;"><tr><td style="padding:16px 20px;color:#fff;">Montant encaissé</td><td style="padding:16px 20px;text-align:right;color:#c9a84c;font-size:22px;font-weight:700;">${montant} €</td></tr></table></td></tr></table></td></tr></table></body></html>`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:40px 0;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;"><tr><td style="background:#c0392b;padding:24px 40px;"><h1 style="margin:0;color:#fff;font-size:20px;">🚨 Nouvelle réservation reçue</h1><p style="margin:6px 0 0;color:#fde2e2;font-size:13px;">Via ${site}</p></td></tr><tr><td style="padding:24px 40px;"><h3 style="margin:0 0 16px;color:#1a1a2e;">Client</h3><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;">${client}</table><h3 style="margin:20px 0 16px;color:#1a1a2e;">Trajet</h3><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;">${lignesHTML(lignesTrajet(meta, t))}</table><div style="margin-top:20px;">${blocMontantsHTML(meta, amount, Object.assign({}, t, { paid: 'Montant encaissé', acompte: (p) => `Acompte encaissé (${p} %)`, reste: 'Reste à encaisser par le chauffeur', resteNote: 'À encaisser par le chauffeur le jour du trajet (carte ou espèces).' }))}</div></td></tr></table></td></tr></table></body></html>`;
 }
 
 
@@ -170,7 +191,7 @@ async function envoyerEmailsReservation(sessionId, options) {
     from: `Squeed <${FROM_EMAIL}>`,
     to: ADMIN_EMAIL,
     reply_to: email || undefined,
-    subject: `🚨 Nouvelle réservation${meta.source === 'ski.squeed.fr' ? ' (SKI 🇬🇧)' : ''} — ${meta.prenom} ${meta.nom} | ${meta.depart} → ${meta.destination}`,
+    subject: `🚨 Nouvelle réservation${meta.paiement === 'acompte' ? ' (ACOMPTE — reste ' + meta.reste_a_payer + ' € au chauffeur)' : ''}${meta.source === 'ski.squeed.fr' ? ' (SKI 🇬🇧)' : ''} — ${meta.prenom} ${meta.nom} | ${meta.depart} → ${meta.destination}`,
     html: emailAdminHTML(meta, amount, email, telephone),
     attachments: [{ filename: `reservation-${meta.prenom || ''}-${meta.nom || ''}.txt`, content: Buffer.from(recapTexte(meta, amount, email, telephone, T.fr), 'utf-8').toString('base64') }],
   });
