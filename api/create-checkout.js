@@ -179,6 +179,17 @@ function calculerPrix(calc) {
   const JM = R.jourMeme || {};
   const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
   const jourSemaine = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][new Date(date + 'T12:00:00Z').getUTCDay()];
+  // Délai minimum avant la prise en charge (regles.csv delai_min_heures, 3 h par défaut) : en dessous, réservation sur WhatsApp
+  if (date < aujourdhui) return { erreur: 'date_passee' };
+  const delaiMin = typeof R.delaiMin === 'number' ? R.delaiMin : 3;
+  if (delaiMin > 0 && date === aujourdhui) {
+    const t = String(calc.heure || '').replace('h', ':');
+    if (!/^\d{2}:\d{2}$/.test(t)) return { erreur: 'heure_requise_jour_meme' };
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':');
+    const maintenant = (+p[0]) * 60 + (+p[1]);
+    const prise = (+t.slice(0, 2)) * 60 + (+t.slice(3, 5));
+    if (prise < maintenant + delaiMin * 60 - 15) return { erreur: 'delai_trop_court' }; // 15 min de marge pour le temps de remplir le formulaire
+  }
   const jourMeme = JM.pct && date === aujourdhui && (JM.jours || []).includes(jourSemaine) ? Math.round(aller * JM.pct) / 100 : 0;
   let base = aller + jourMeme + nuit(aller, dep, dest, date, calc.heure);
   if (retour) {
@@ -214,6 +225,9 @@ const MESSAGES = {
     date_invalide: 'Date invalide : vérifiez la date de départ.',
     date_passee: 'La date de départ est passée : choisissez une autre date.',
     date_retour_invalide: 'La date de retour est avant la date de l\'aller : vérifiez vos dates.',
+    date_passee: 'Cette date est passée : choisissez une date à venir.',
+    heure_requise_jour_meme: 'Pour un départ aujourd\'hui, indiquez l\'heure de prise en charge.',
+    delai_trop_court: 'Ce départ est trop proche pour être réservé en ligne (3 h minimum avant la prise en charge). Contactez-nous sur WhatsApp au +33 6 29 39 26 31 : nous faisons le maximum.',
     prix_change: 'Le prix a été mis à jour : rechargez la page pour voir le tarif exact.',
     dispo_invalide: 'Durée de mise à disposition invalide : vérifiez le nombre d\'heures.',
   },
@@ -226,6 +240,9 @@ const MESSAGES = {
     date_invalide: 'Invalid date: please check your outbound date.',
     date_passee: 'This date is in the past: please choose another date.',
     date_retour_invalide: 'Your return date is before your outbound date: please check your dates.',
+    date_passee: 'This date has passed: please choose an upcoming date.',
+    heure_requise_jour_meme: 'For a departure today, please choose your pick-up time.',
+    delai_trop_court: 'This pick-up is too soon to book online (3 hours minimum before pick-up). Message us on WhatsApp at +33 6 29 39 26 31: we will do our best.',
     prix_change: 'The price has been updated: please reload the page to see the exact fare.',
     dispo_invalide: 'Invalid number of hours: please check your booking duration.',
   },
