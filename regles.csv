@@ -101,3 +101,5 @@ remise_jour;2027-02-13;15;oisans
 remise_jour;2027-02-20;15;oisans
 remise_jour;2027-02-27;15;oisans
 remise_jour;2027-03-06;15;oisans
+majoration_jour_meme;30
+jour_meme_jours;lundi mardi mercredi jeudi vendredi samedi dimanche
