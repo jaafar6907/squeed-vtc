@@ -27,7 +27,7 @@ prix_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez;400;400;495;450;
 prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;alpedhuez;200;250;275;265;
 prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;alpedhuez;240;255;285;275;
 prix_jour;2026-12-19;LYS PARTDIEU;alpedhuez deuxalpes;250;340;375;365;
-prix_jour;2026-12-19;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;200;250;275;265;
+prix_jour;2026-12-19;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;300;300;390;340;
 prix_jour;2026-12-19;CMF_AIR CMF_TRAIN;alpedhuez deuxalpes;240;255;285;275;
 prix_jour;2026-12-06;LYS PARTDIEU;alpedhuez deuxalpes;275;345;375;365;
 prix_jour;2026-12-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;200;247.5;275;265;
