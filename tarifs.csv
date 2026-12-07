@@ -13,6 +13,7 @@ LYS;megeve;Aéroport Lyon (LYS);Megève;300;350;390;370;1250;400;400;500;480;125
 LYS;chamonix;Aéroport Lyon (LYS);Chamonix;350;390;470;450;1250;400;440;550;520;1250
 LYS;alpedhuez;Aéroport Lyon (LYS);Alpe d'Huez;250;270;320;300;1250;300;380;450;420;1250
 LYS;deuxalpes;Aéroport Lyon (LYS);Les Deux Alpes;250;270;320;300;1250;300;380;450;420;1250
+LYS;oisans;Aéroport Lyon (LYS);Villages de l'Oisans;250;270;320;300;1250;300;380;450;420;1250
 LYS;serrechevalier;Aéroport Lyon (LYS);Serre Chevalier;350;400;490;470;1250;400;450;550;530;1250
 LYS;lyon_ville;Aéroport Lyon (LYS);Lyon centre-ville;60;70;100;80;250;60;70;100;80;250
 LYS;vienne;Aéroport Lyon (LYS);Vienne;60;80;110;90;250;60;80;110;90;250
@@ -47,6 +48,7 @@ PARTDIEU;megeve;Gare Lyon Part-Dieu;Megève;300;350;390;370;1250;400;400;500;480
 PARTDIEU;chamonix;Gare Lyon Part-Dieu;Chamonix;350;390;470;450;1250;400;440;550;520;1250
 PARTDIEU;alpedhuez;Gare Lyon Part-Dieu;Alpe d'Huez;250;270;320;300;1250;300;380;450;420;1250
 PARTDIEU;deuxalpes;Gare Lyon Part-Dieu;Les Deux Alpes;250;270;320;300;1250;300;380;450;420;1250
+PARTDIEU;oisans;Gare Lyon Part-Dieu;Villages de l'Oisans;250;270;320;300;1250;300;380;450;420;1250
 PARTDIEU;serrechevalier;Gare Lyon Part-Dieu;Serre Chevalier;350;400;490;470;1250;400;450;550;530;1250
 PARTDIEU;lyon_ville;Gare Lyon Part-Dieu;Lyon centre-ville;30;50;60;60;;30;50;60;60;
 PARTDIEU;vienne;Gare Lyon Part-Dieu;Vienne;60;80;110;90;250;60;80;110;90;250
@@ -79,6 +81,7 @@ LYONCENTRE;megeve;Lyon centre-ville;Megève;340;390;430;410;1290;440;440;540;520
 LYONCENTRE;chamonix;Lyon centre-ville;Chamonix;390;430;510;490;1290;440;480;590;560;1290
 LYONCENTRE;alpedhuez;Lyon centre-ville;Alpe d'Huez;290;310;360;340;1290;340;420;490;460;1290
 LYONCENTRE;deuxalpes;Lyon centre-ville;Les Deux Alpes;290;310;360;340;1290;340;420;490;460;1290
+LYONCENTRE;oisans;Lyon centre-ville;Villages de l'Oisans;290;310;360;340;1290;340;420;490;460;1290
 LYONCENTRE;serrechevalier;Lyon centre-ville;Serre Chevalier;390;440;530;510;1290;440;490;590;570;1290
 GVA;courchevel;Aéroport / Gare Genève (GVA);Courchevel;350;370;450;400;1250;440;440;490;480;1250
 GVA;meribel;Aéroport / Gare Genève (GVA);Méribel;350;340;400;380;1250;440;440;490;480;1250
