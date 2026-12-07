@@ -112,6 +112,7 @@ GNB_AIR;megeve;Aéroport / Gare Grenoble (GNB);Megève;300;350;390;370;1250;340;
 GNB_AIR;chamonix;Aéroport / Gare Grenoble (GNB);Chamonix;350;390;470;450;1250;400;440;550;520;1250
 GNB_AIR;alpedhuez;Aéroport / Gare Grenoble (GNB);Alpe d'Huez;220;250;290;280;1250;249;300;350;330;1250
 GNB_AIR;deuxalpes;Aéroport / Gare Grenoble (GNB);Les Deux Alpes;220;250;280;260;1250;249;300;350;330;1250
+GNB_AIR;oisans;Aéroport / Gare Grenoble (GNB);Villages de l'Oisans;220;250;290;280;1250;249;300;350;330;1250
 GNB_AIR;serrechevalier;Aéroport / Gare Grenoble (GNB);Serre Chevalier;350;400;490;470;1250;400;450;550;530;1250
 GNB_AIR;lyon_ville;Aéroport / Gare Grenoble (GNB);Lyon centre-ville;200;250;280;270;;240;300;336;324;
 GNB_AIR;lyon_airport;Aéroport / Gare Grenoble (GNB);Aéroport Lyon (LYS);160;180;260;240;;160;180;260;240;
