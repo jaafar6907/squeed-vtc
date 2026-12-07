@@ -27,19 +27,19 @@ prix_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez;400;400;495;450;
 prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;alpedhuez;200;250;275;265;
 prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;alpedhuez;240;255;285;275;
 prix_jour;2026-12-19;LYS PARTDIEU;alpedhuez deuxalpes;250;340;375;365;
-prix_jour;2026-12-19;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;300;300;390;340;
+prix_jour;2026-12-19;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;300;300;390;340;
 prix_jour;2026-12-19;CMF_AIR CMF_TRAIN;alpedhuez deuxalpes;240;255;285;275;
 prix_jour;2026-12-06;LYS PARTDIEU;alpedhuez deuxalpes;275;345;375;365;
-prix_jour;2026-12-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;200;247.5;275;265;
+prix_jour;2026-12-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
 prix_jour;2026-12-13;LYS PARTDIEU;alpedhuez deuxalpes;275;345;375;365;
-prix_jour;2026-12-13;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;200;247.5;275;265;
+prix_jour;2026-12-13;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
 prix_jour;2026-12-20;LYS PARTDIEU;alpedhuez deuxalpes;275;345;375;365;
-prix_jour;2026-12-20;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;200;247.5;275;265;
+prix_jour;2026-12-20;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
 prix_jour;dimanche;CMF_AIR CMF_TRAIN;alpedhuez deuxalpes;245;275;305;295;
-prix_jour;2027-02-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;;400;450;425;
-prix_jour;2027-02-13;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;;400;450;425;
-prix_jour;2027-02-20;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;;400;450;425;
-prix_jour;2027-02-27;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes;;400;450;425;
+prix_jour;2027-02-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
+prix_jour;2027-02-13;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
+prix_jour;2027-02-20;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
+prix_jour;2027-02-27;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
 sur_devis_jour;samedi dimanche;DEUXALPES ALPEDHUEZ;alpedhuez deuxalpes
 sur_devis_jour;2027-03-20..2027-03-27;DEUXALPES ALPEDHUEZ;alpedhuez deuxalpes
 prix_jour;2027-03-21..2027-03-26;DEUXALPES OISANS;alpedhuez;;200;250;225;
