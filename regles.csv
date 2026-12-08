@@ -103,3 +103,7 @@ remise_jour;2027-02-27;15;oisans
 remise_jour;2027-03-06;15;oisans
 majoration_jour_meme;30
 jour_meme_jours;lundi mardi mercredi jeudi vendredi samedi dimanche
+prix_jour;2027-02-07;LYS;alpedhuez deuxalpes oisans;;300;380;340;
+prix_jour;2027-02-14;LYS;alpedhuez deuxalpes oisans;;300;380;340;
+prix_jour;2027-02-21;LYS;alpedhuez deuxalpes oisans;;300;380;340;
+prix_jour;2027-02-28;LYS;alpedhuez deuxalpes oisans;;300;380;340;
