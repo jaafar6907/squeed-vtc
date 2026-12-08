@@ -35,6 +35,16 @@ function prixTrajet(ligne, veh, dateISO, dest, R, dep) {
   if (veh === 0) {
     const SB = R.sansBerline || {};
     if (SB.debut && SB.fin && dateISO >= SB.debut && dateISO <= SB.fin && new Date(dateISO + 'T12:00:00Z').getUTCDay() === 6 && DEST_SKI.includes(dest)) return null;
+    // Prix propre à la berline certains jours (regles.csv prix_berline_jour) : date exacte, puis période, puis jour de la semaine
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateISO || '')) {
+      const jr = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][new Date(dateISO + 'T12:00:00Z').getUTCDay()];
+      const okT = (x) => (!x.departs.length || x.departs.includes(dep)) && (!x.dests.length || x.dests.includes(dest));
+      const L = R.prixBerline || [];
+      const PB = L.find((x) => x.date === dateISO && okT(x)) || L.find((x) => x.date.includes('..') && dateISO >= x.date.split('..')[0] && dateISO <= x.date.split('..')[1] && okT(x)) || L.find((x) => x.date === jr && okT(x));
+      // une ligne « jour de la semaine » ne passe pas avant un prix_jour daté (ex. dates spéciales) : la berline suit alors le Van Éco
+      const PJdate = (R.prixJour || []).some((x) => (x.date === dateISO || (x.date.includes('..') && dateISO >= x.date.split('..')[0] && dateISO <= x.date.split('..')[1])) && okT(x) && x.prix[1]);
+      if (PB && !(PB.date === jr && PJdate)) return Math.round((PB.prix + ajoutJour(R, dateISO, dest, dep)) * 100) / 100;
+    }
     return prixTrajet(ligne, 1, dateISO, dest, R, dep);
   }
   const p = prixTrajetBrut(ligne, veh, dateISO, dest, R, dep);
