@@ -29,11 +29,8 @@ prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;alpedhuez oisans;240;255;285;275;
 prix_jour;2026-12-19;LYS PARTDIEU;alpedhuez oisans deuxalpes;250;340;375;365;
 prix_jour;2026-12-19;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;300;300;390;340;
 prix_jour;2026-12-19;CMF_AIR CMF_TRAIN;alpedhuez oisans deuxalpes;240;255;285;275;
-prix_jour;2026-12-06;LYS PARTDIEU;alpedhuez oisans deuxalpes;275;345;375;365;
 prix_jour;2026-12-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
-prix_jour;2026-12-13;LYS PARTDIEU;alpedhuez oisans deuxalpes;275;345;375;365;
 prix_jour;2026-12-13;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
-prix_jour;2026-12-20;LYS PARTDIEU;alpedhuez oisans deuxalpes;275;345;375;365;
 prix_jour;2026-12-20;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
 prix_jour;dimanche;CMF_AIR CMF_TRAIN;alpedhuez oisans deuxalpes;245;275;305;295;
 prix_jour;2027-02-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
@@ -92,8 +89,6 @@ remise_jour;2026-12-26;35;courchevel meribel valthorens menuires tignes valdiser
 remise_jour;2027-01-02;35;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;CMF_AIR CMF_TRAIN
 remise_jour;2026-12-26;25;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier
 remise_jour;2027-01-02;25;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier
-ajout_jour;2026-12-06;-50;alpedhuez oisans deuxalpes;LYS PARTDIEU LYONCENTRE
-ajout_jour;2026-12-13;-50;alpedhuez oisans deuxalpes;LYS PARTDIEU LYONCENTRE
 remise_jour;2026-12-05;20
 prix_jour;dimanche;LYS LYONCENTRE;megeve;;350;430;400;
 remise_jour;2027-02-06;15;oisans
@@ -103,9 +98,5 @@ remise_jour;2027-02-27;15;oisans
 remise_jour;2027-03-06;15;oisans
 majoration_jour_meme;30
 jour_meme_jours;lundi mardi mercredi jeudi vendredi samedi dimanche
-prix_jour;2027-02-07;LYS;alpedhuez deuxalpes oisans;;300;380;340;
-prix_jour;2027-02-14;LYS;alpedhuez deuxalpes oisans;;300;380;340;
-prix_jour;2027-02-21;LYS;alpedhuez deuxalpes oisans;;300;380;340;
-prix_jour;2027-02-28;LYS;alpedhuez deuxalpes oisans;;300;380;340;
 prix_jour;dimanche;LYS PARTDIEU LYONCENTRE;alpedhuez deuxalpes oisans;;380;430;400;
 prix_berline_jour;dimanche;LYS PARTDIEU LYONCENTRE;alpedhuez deuxalpes oisans;350
