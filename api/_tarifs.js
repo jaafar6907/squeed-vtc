@@ -44,7 +44,7 @@ function chargerTarifs() {
   if (prix.BRON_AIR && !prix.BRON) prix.BRON = prix.BRON_AIR;
   if (prix.BRON && !prix.BRON_AIR) prix.BRON_AIR = prix.BRON;
 
-  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, acompte: 30, delaiMin: 3, prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
+  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, acompte: 30, delaiMin: 3, prixBerline: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
     dispo: { vclass_heure: 80, vclass_journee: 890, velar_heure: 120, heures_min: 2, heures_max: 12 }, supplements: [0, 0, 5, 20, 18, 0] };
   const SUPP = ['supplement_rehausseur', 'supplement_siege_enfant', 'supplement_siege_bebe',
     'supplement_support_ski', 'supplement_velo', 'supplement_fauteuil_roulant'];
@@ -68,6 +68,12 @@ function chargerTarifs() {
         if (n > 0) r.dispo[cle.slice(6)] = n;
       }
       else if (cle === 'saison_fin' && /^\d{4}-\d{2}-\d{2}$/.test(val)) r.saison.fin = val;
+      else if (cle === 'prix_berline_jour' && (/^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(val) || /^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/i.test(val))) {
+        // prix_berline_jour;date, période ou jour;départs;destinations;prix => prix de la BERLINE ce jour-là (sinon la berline suit le Van Éco)
+        const liste = (x) => String(x || '').split(/[\s,|]+/).filter(Boolean);
+        const pb = nombre(c[4]);
+        if (pb) r.prixBerline.push({ date: String(val).toLowerCase(), departs: liste(c[2]), dests: liste(c[3]), prix: pb });
+      }
       else if (cle === 'prix_min_jour' && (/^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(val) || /^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/i.test(val))) {
         // prix_min_jour;date, période ou jour;départs;destinations;Berline;Van Éco;V-Class;Vito;Sprinter => prix MINIMUM par trajet ce jour-là
         const liste = (x) => String(x || '').split(/[\s,|]+/).filter(Boolean);
