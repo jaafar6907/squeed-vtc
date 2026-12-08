@@ -13,6 +13,7 @@ module.exports = function handler(req, res) {
       majo: t.regles.majo / 100,
       saison: { pct: t.regles.saison.pct / 100, debut: t.regles.saison.debut, fin: t.regles.saison.fin },
       prixJour: t.regles.prixJour,
+      prixBerline: t.regles.prixBerline || [], // prix de la berline certains jours (sinon = Van Éco)
       sansBerline: t.regles.sansBerline,
       groupesVclass: t.regles.groupesVclass,
       dispo: t.regles.dispo,
