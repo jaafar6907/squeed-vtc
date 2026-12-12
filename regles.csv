@@ -26,9 +26,7 @@ prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;deuxalpes;276;293;328;316;
 prix_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez oisans;400;400;495;450;
 prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;alpedhuez oisans;200;250;275;265;
 prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;alpedhuez oisans;240;255;285;275;
-prix_jour;2026-12-19;LYS PARTDIEU;alpedhuez oisans deuxalpes;250;340;375;365;
 prix_jour;2026-12-19;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;300;300;390;340;
-prix_jour;2026-12-19;CMF_AIR CMF_TRAIN;alpedhuez oisans deuxalpes;240;255;285;275;
 prix_jour;2026-12-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
 prix_jour;2026-12-13;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
 prix_jour;2026-12-20;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
@@ -74,7 +72,7 @@ prix_min_jour;2026-12-27;GVA LYS GNB_AIR CMF_AIR BRON BRON_AIR;courchevel meribe
 prix_min_jour;2027-01-03;GVA LYS GNB_AIR CMF_AIR BRON BRON_AIR;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;470;450;
 prix_min_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;alpedhuez oisans deuxalpes;;;;;
 prix_min_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez oisans deuxalpes;;;;;
-prix_min_jour;2026-12-19;;;;;;;
+prix_min_jour;2026-12-19;GNB_AIR GNB_TRAIN;;;;;;
 prix_min_jour;2026-12-26;;;;;;;
 prix_min_jour;2027-01-02;;;;;;;
 prix_min_jour;2027-02-06;;;;;;;
