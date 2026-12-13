@@ -207,12 +207,21 @@ function calculerPrix(calc) {
     const dateRet = /^\d{4}-\d{2}-\d{2}$/.test(calc.dateret || '') ? calc.dateret : date;
     if (dateRet < date) return { erreur: 'date_retour_invalide' }; // retour avant l'aller : refusé
     // Trajet retour avec son propre tarif s'il existe (ex. ALPEDHUEZ;oisans pour le retour de OISANS;alpedhuez), sinon le même trajet
-    const rDep = String(dest).toUpperCase(), rDest = String(dep).toLowerCase();
-    const inverse = PRIX[rDep] && PRIX[rDep][rDest];
-    const ret = inverse ? prixTrajet(PRIX[rDep][rDest], veh, dateRet, rDest, R, rDep) : prixTrajet(ligne, veh, dateRet, dest, R, dep);
+    // Retour vers un AUTRE lieu (ex. aller Lyon → Alpe d'Huez, retour Alpe d'Huez → Grenoble) : calc.retDep / calc.retDest
+    let rDep, rDest;
+    if (calc.retDep || calc.retDest) {
+      const S = String(dest).toUpperCase(), rd = String(calc.retDest || ''), rp = String(calc.retDep || '');
+      if (rd && PRIX[S] && PRIX[S][rd]) { rDep = S; rDest = rd; }
+      else if (rp && PRIX[rp] && PRIX[rp][dest]) { rDep = rp; rDest = dest; }
+      else return { erreur: 'trajet_sur_devis' };
+    } else {
+      const iD = String(dest).toUpperCase(), iA = String(dep).toLowerCase();
+      if (PRIX[iD] && PRIX[iD][iA]) { rDep = iD; rDest = iA; } else { rDep = dep; rDest = dest; }
+    }
+    const ret = prixTrajet(PRIX[rDep][rDest], veh, dateRet, rDest, R, rDep);
     if (ret === null) return { erreur: 'trajet_sur_devis' };
-    if (!(inverse ? heureOk(rDep, rDest, dateRet, calc.heureRet) : heureOk(dep, dest, dateRet, calc.heureRet))) return { erreur: 'horaire_hors_creneau' };
-    base += ret + (inverse ? nuit(ret, rDep, rDest, dateRet, calc.heureRet) : nuit(ret, dep, dest, dateRet, calc.heureRet));
+    if (!heureOk(rDep, rDest, dateRet, calc.heureRet)) return { erreur: 'horaire_hors_creneau' };
+    base += ret + nuit(ret, rDep, rDest, dateRet, calc.heureRet);
   }
 
   const extras = Array.isArray(calc.extras) ? calc.extras : [];
@@ -309,7 +318,7 @@ async function handler(req, res) {
     const paxLabel = en ? 'passenger(s)' : 'passager(s)';
     const descriptionLine =
       `${modeLabel} | ${depart} → ${destination} | ${vehicule} | ${date}${horaireStr}` +
-      `${dateret ? retourLabel + dateret + horaireRetourStr : ''} | ${pax} ${paxLabel}`;
+      `${dateret ? retourLabel + dateret + horaireRetourStr + (data.retourVers ? (en ? ' → ' : ' → ') + data.retourVers : '') : ''} | ${pax} ${paxLabel}`;
 
     // Client Stripe : pré-remplit le nom, l'e-mail et le téléphone sur la page de paiement
     const nomComplet = [data.prenom, data.nom].filter(Boolean).join(' ').trim();
@@ -363,6 +372,7 @@ async function handler(req, res) {
         vehicule: meta(vehicule),
         date: meta(date),
         dateret: meta(dateret),
+        retourVers: meta(data.retourVers), // retour vers un autre lieu (si choisi)
         horaire: meta(horaire),
         horaireRetour: meta(horaireRetour),
         pax: meta(pax),
