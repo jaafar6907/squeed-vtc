@@ -102,3 +102,5 @@ prix_jour;dimanche;LYS PARTDIEU LYONCENTRE;serrechevalier;;450;525;495;
 prix_jour;dimanche;LYS PARTDIEU LYONCENTRE GVA;serrechevalier;;450;525;495;
 # Paris CDG / Orly -> stations : prix fixe toute l'année (Vito 1950, V-Class 2100), sans majoration de samedi ni de vacances
 prix_jour;2026-12-01..2027-12-31;PARIS;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier;;;2100;1950;
+# Nice / Cannes / Monaco -> stations : prix fixe toute l'année (Vito 1300, V-Class 1450)
+prix_jour;2026-12-01..2027-12-31;COTEAZUR;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier;;;1450;1300;
