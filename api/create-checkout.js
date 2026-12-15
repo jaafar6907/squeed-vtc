@@ -164,8 +164,15 @@ function calculerPrix(calc) {
   const hier = new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 10);
   if (date < hier) return { erreur: 'date_passee' };
 
-  const aller = prixTrajet(ligne, veh, date, dest, R, dep);
+  // Hausse en % sur le prix final du trajet certains jours (regles.csv, lignes hausse_jour)
+  const hausse = (p, d, a, jour) => {
+    const h = (R.hausses || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
+      && (!x.dests.length || x.dests.includes(a)) && (!x.departs.length || x.departs.includes(d)));
+    return h ? Math.round(p * (100 + h.pct)) / 100 : p;
+  };
+  let aller = prixTrajet(ligne, veh, date, dest, R, dep);
   if (aller === null) return { erreur: 'trajet_sur_devis' };
+  aller = hausse(aller, dep, dest, date);
   // Créneau horaire imposé certains jours (regles.csv, lignes horaire_jour), ex. retours du festival entre 00:00 et 04:00
   const regleH = (d, a, jour) => (R.horaires || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
       && (!x.departs.length || x.departs.includes(d)) && (!x.dests.length || x.dests.includes(a)));
@@ -218,8 +225,9 @@ function calculerPrix(calc) {
       const iD = String(dest).toUpperCase(), iA = String(dep).toLowerCase();
       if (PRIX[iD] && PRIX[iD][iA]) { rDep = iD; rDest = iA; } else { rDep = dep; rDest = dest; }
     }
-    const ret = prixTrajet(PRIX[rDep][rDest], veh, dateRet, rDest, R, rDep);
+    let ret = prixTrajet(PRIX[rDep][rDest], veh, dateRet, rDest, R, rDep);
     if (ret === null) return { erreur: 'trajet_sur_devis' };
+    ret = hausse(ret, rDep, rDest, dateRet);
     if (!heureOk(rDep, rDest, dateRet, calc.heureRet)) return { erreur: 'horaire_hors_creneau' };
     base += ret + nuit(ret, rDep, rDest, dateRet, calc.heureRet);
   }
