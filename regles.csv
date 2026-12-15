@@ -104,3 +104,8 @@ prix_jour;dimanche;LYS PARTDIEU LYONCENTRE GVA;serrechevalier;;450;525;495;
 prix_jour;2026-12-01..2027-12-31;PARIS;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier;;;2100;1950;
 # Nice / Cannes / Monaco -> stations : prix fixe toute l'année (Vito 1300, V-Class 1450)
 prix_jour;2026-12-01..2027-12-31;COTEAZUR;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier;;;1450;1300;
+# hausse_jour;date;pourcentage;destinations;départs => +X % sur le prix final ce jour-là (s'ajoute à toutes les autres règles)
+hausse_jour;2026-12-26;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
+hausse_jour;2026-12-27;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
+hausse_jour;2027-01-02;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
+hausse_jour;2027-01-03;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
