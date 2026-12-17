@@ -44,7 +44,7 @@ function chargerTarifs() {
   if (prix.BRON_AIR && !prix.BRON) prix.BRON = prix.BRON_AIR;
   if (prix.BRON && !prix.BRON_AIR) prix.BRON_AIR = prix.BRON;
 
-  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, acompte: 30, delaiMin: 3, prixBerline: [], hausses: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
+  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, acompte: 30, acompteFixe: 0, delaiMin: 3, prixBerline: [], hausses: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
     dispo: { vclass_heure: 80, vclass_journee: 890, velar_heure: 120, heures_min: 2, heures_max: 12 }, supplements: [0, 0, 5, 20, 18, 0] };
   const SUPP = ['supplement_rehausseur', 'supplement_siege_enfant', 'supplement_siege_bebe',
     'supplement_support_ski', 'supplement_velo', 'supplement_fauteuil_roulant'];
@@ -121,6 +121,8 @@ function chargerTarifs() {
       // Acompte payé en ligne (en % du prix total ; 100 = paiement complet seulement) : acompte_pourcent;30
       // Délai minimum entre la réservation et la prise en charge, en heures (0 = aucun) : delai_min_heures;3
       else if (cle === 'delai_min_heures') { const v = parseFloat(String(val).replace(',', '.')); if (v >= 0) r.delaiMin = v; }
+      // Acompte en montant fixe (en €, prioritaire sur le pourcentage ; 0 = pourcentage) : acompte_fixe;100
+      else if (cle === 'acompte_fixe') { const v = parseFloat(String(val).replace(',', '.')); r.acompteFixe = v > 0 ? v : 0; }
       else if (cle === 'acompte_pourcent') { const v = parseFloat(String(val).replace(',', '.')); if (v > 0 && v <= 100) r.acompte = v; }
       else if (cle === 'majoration_jour_meme') r.jourMeme.pct = parseFloat(String(val).replace(',', '.')) || 0;
       else if (cle === 'jour_meme_jours') r.jourMeme.jours = String(val || '').toLowerCase().split(/[\s,|]+/).filter(Boolean);
