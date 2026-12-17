@@ -26,7 +26,7 @@ const T = {
     mode: 'Mode', depart: 'Départ', destination: 'Destination', date: 'Date aller', heure: 'Heure de prise en charge',
     retour: 'Date retour', retourVers: 'Retour vers', heureRetour: 'Heure retour', vol: 'Vol / train', adresse: 'Adresse de dépose',
     equip: 'Équipements', pax: 'Passagers', vehicule: 'Véhicule', paid: 'Montant réglé',
-    acompte: (p) => `Acompte réglé (${p} %)`, total: 'Prix total du transfert', reste: 'Reste à régler au chauffeur',
+    acompte: (p) => (p ? `Acompte réglé (${p} %)` : 'Acompte réglé'), total: 'Prix total du transfert', reste: 'Reste à régler au chauffeur',
     resteNote: 'Le reste est à régler directement au chauffeur le jour du trajet (carte bancaire ou espèces).',
     question: 'Une question ?', subject: (m) => `✓ Confirmation — ${m.depart} → ${m.destination}`,
     recapTitle: 'RÉCAPITULATIF DE RÉSERVATION — SQUEED VTC', client: 'Client', trajet: 'Trajet', paiement: 'Paiement',
@@ -41,7 +41,7 @@ const T = {
     mode: 'Trip', depart: 'From', destination: 'To', date: 'Date', heure: 'Pick-up time',
     retour: 'Return date', retourVers: 'Return to', heureRetour: 'Return pick-up time', vol: 'Flight / train', adresse: 'Drop-off address',
     equip: 'Extras', pax: 'Passengers', vehicule: 'Vehicle', paid: 'Amount paid',
-    acompte: (p) => `Deposit paid (${p}%)`, total: 'Total transfer price', reste: 'Balance payable to your driver',
+    acompte: (p) => (p ? `Deposit paid (${p}%)` : 'Deposit paid'), total: 'Total transfer price', reste: 'Balance payable to your driver',
     resteNote: 'The balance is paid directly to your driver on the day of your transfer (card or cash).',
     question: 'Any question?', subject: (m) => `✓ Booking confirmed — ${m.depart} → ${m.destination}`,
     recapTitle: 'BOOKING SUMMARY — SQUEED', client: 'Customer', trajet: 'Trip', paiement: 'Payment',
@@ -55,7 +55,7 @@ function lignesMontants(meta, amount, t) {
   if (meta.paiement !== 'acompte') return [[t.paid, paye + ' €']];
   return [
     [t.total, (meta.prix_total || paye) + ' €'],
-    [t.acompte(meta.acompte_pourcent || '30'), paye + ' €'],
+    [t.acompte(meta.acompte_fixe ? '' : (meta.acompte_pourcent || '30')), paye + ' €'],
     [t.reste, (meta.reste_a_payer || '0.00') + ' €'],
   ];
 }
@@ -135,7 +135,7 @@ function emailAdminHTML(meta, amount, email, telephone) {
     ['Pays', meta.pays],
   ].filter(([, v]) => v && String(v).trim()));
   const site = meta.source === 'ski.squeed.fr' ? '🇬🇧 ski.squeed.fr (client anglophone)' : 'squeed.fr';
-  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:40px 0;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;"><tr><td style="background:#c0392b;padding:24px 40px;"><h1 style="margin:0;color:#fff;font-size:20px;">🚨 Nouvelle réservation reçue</h1><p style="margin:6px 0 0;color:#fde2e2;font-size:13px;">Via ${site}</p></td></tr><tr><td style="padding:24px 40px;"><h3 style="margin:0 0 16px;color:#1a1a2e;">Client</h3><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;">${client}</table><h3 style="margin:20px 0 16px;color:#1a1a2e;">Trajet</h3><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;">${lignesHTML(lignesTrajet(meta, t))}</table><div style="margin-top:20px;">${blocMontantsHTML(meta, amount, Object.assign({}, t, { paid: 'Montant encaissé', acompte: (p) => `Acompte encaissé (${p} %)`, reste: 'Reste à encaisser par le chauffeur', resteNote: 'À encaisser par le chauffeur le jour du trajet (carte ou espèces).' }))}</div></td></tr></table></td></tr></table></body></html>`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:40px 0;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;"><tr><td style="background:#c0392b;padding:24px 40px;"><h1 style="margin:0;color:#fff;font-size:20px;">🚨 Nouvelle réservation reçue</h1><p style="margin:6px 0 0;color:#fde2e2;font-size:13px;">Via ${site}</p></td></tr><tr><td style="padding:24px 40px;"><h3 style="margin:0 0 16px;color:#1a1a2e;">Client</h3><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;">${client}</table><h3 style="margin:20px 0 16px;color:#1a1a2e;">Trajet</h3><table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px;">${lignesHTML(lignesTrajet(meta, t))}</table><div style="margin-top:20px;">${blocMontantsHTML(meta, amount, Object.assign({}, t, { paid: 'Montant encaissé', acompte: (p) => (p ? `Acompte encaissé (${p} %)` : 'Acompte encaissé'), reste: 'Reste à encaisser par le chauffeur', resteNote: 'À encaisser par le chauffeur le jour du trajet (carte ou espèces).' }))}</div></td></tr></table></td></tr></table></body></html>`;
 }
 
 
