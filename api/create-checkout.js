@@ -313,9 +313,15 @@ async function handler(req, res) {
     }
 
     // Acompte : le client paie une partie en ligne (30 % par défaut, regles.csv acompte_pourcent), le reste au chauffeur le jour J
-    const pctAcompte = chargerTarifs().regles.acompte || 30;
-    const avecAcompte = data.paiement === 'acompte' && pctAcompte < 100;
-    const aPayer = avecAcompte ? Math.round(montant * pctAcompte) / 100 : montant;
+    // Montant fixe (regles.csv acompte_fixe, ex. 100 €) prioritaire sur le pourcentage
+    const reglesT = chargerTarifs().regles;
+    const pctAcompte = reglesT.acompte || 30;
+    const acompteFixe = reglesT.acompteFixe || 0;
+    const acompteCalc = acompteFixe > 0 ? Math.min(acompteFixe, montant) : Math.round(montant * pctAcompte) / 100;
+    const avecAcompte = data.paiement === 'acompte' && acompteCalc < montant;
+    const aPayer = avecAcompte ? acompteCalc : montant;
+    const libAcompteFr = acompteFixe > 0 ? 'acompte' : `acompte ${pctAcompte} %`;
+    const libAcompteEn = acompteFixe > 0 ? 'deposit' : `${pctAcompte}% deposit`;
     const reste = Math.round((montant - aPayer) * 100) / 100;
     const eur2 = (n) => n.toFixed(2);
 
@@ -358,7 +364,7 @@ async function handler(req, res) {
           currency: 'eur',
           product_data: {
             name: avecAcompte
-              ? (en ? `Private transfer — Squeed · ${pctAcompte}% deposit (total EUR ${eur2(montant)})` : `Transfert VTC — Squeed · acompte ${pctAcompte} % (total ${eur2(montant)} €)`)
+              ? (en ? `Private transfer — Squeed · ${libAcompteEn} (total EUR ${eur2(montant)})` : `Transfert VTC — Squeed · ${libAcompteFr} (total ${eur2(montant)} €)`)
               : (en ? 'Private transfer — Squeed' : 'Transfert VTC — Squeed'),
             description: ((avecAcompte ? (en ? `Balance EUR ${eur2(reste)} payable to your driver on the day | ` : `Reste ${eur2(reste)} € à régler au chauffeur le jour du trajet | `) : '')
               + (nomComplet ? nomComplet + ' | ' : '') + descriptionLine).slice(0, 1000),
@@ -400,7 +406,8 @@ async function handler(req, res) {
         prix_total: eur2(montant),
         montant_paye: eur2(aPayer),
         reste_a_payer: eur2(reste),
-        acompte_pourcent: avecAcompte ? String(pctAcompte) : '',
+        acompte_pourcent: avecAcompte && !acompteFixe ? String(pctAcompte) : '',
+        acompte_fixe: avecAcompte && acompteFixe ? eur2(aPayer) : '',
       },
       success_url: `https://reservation.squeed.fr/confirmation.html?session_id={CHECKOUT_SESSION_ID}&lang=${en ? 'en' : 'fr'}`,
       cancel_url: /^https:\/\/(ski\.|www\.)?squeed\.fr\//.test(data.pageRetour || '') ? String(data.pageRetour).slice(0, 300)
