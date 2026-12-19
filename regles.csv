@@ -112,3 +112,4 @@ hausse_jour;2026-12-27;10;courchevel meribel valthorens menuires valmorel tignes
 hausse_jour;2027-01-02;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
 hausse_jour;2027-01-03;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
 prix_jour;samedi;GVA;alpedhuez deuxalpes oisans;;490;580;530;
+prix_jour;samedi;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;380;480;450;
