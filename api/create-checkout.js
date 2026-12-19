@@ -208,7 +208,11 @@ function calculerPrix(calc) {
     if (prise < maintenant + delaiMin * 60 - 15) return { erreur: 'delai_trop_court' }; // 15 min de marge pour le temps de remplir le formulaire
   }
   const jourMeme = JM.pct && date === aujourdhui && (JM.jours || []).includes(jourSemaine) ? Math.round(aller * JM.pct) / 100 : 0;
-  let base = aller + jourMeme + nuit(aller, dep, dest, date, calc.heure);
+  // Réservation la veille du départ (regles.csv majoration_veille) : sur l'ALLER seulement
+  const JV = R.veille || {};
+  const dm = new Date(aujourdhui + 'T12:00:00Z'); dm.setUTCDate(dm.getUTCDate() + 1);
+  const veille = JV.pct && date === dm.toISOString().slice(0, 10) ? Math.round(aller * JV.pct) / 100 : 0;
+  let base = aller + jourMeme + veille + nuit(aller, dep, dest, date, calc.heure);
   if (retour) {
     // Le retour est calculé à SA date (samedi ou semaine) ; sans date de retour, on prend celle de l'aller
     const dateRet = /^\d{4}-\d{2}-\d{2}$/.test(calc.dateret || '') ? calc.dateret : date;
