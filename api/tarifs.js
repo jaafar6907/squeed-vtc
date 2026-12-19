@@ -21,6 +21,7 @@ module.exports = function handler(req, res) {
       surDevis: t.regles.surDevis || [],
       horaires: t.regles.horaires || [],
       nuit: { pct: (t.regles.nuit || {}).pct / 100 || 0, de: (t.regles.nuit || {}).de || '20:00', a: (t.regles.nuit || {}).a || '06:00' }, // majoration de nuit
+      veille: { pct: ((t.regles.veille || {}).pct || 0) / 100 }, // réservation la veille du départ (aller seulement)
       jourMeme: { pct: ((t.regles.jourMeme || {}).pct || 0) / 100, jours: (t.regles.jourMeme || {}).jours || [] }, // réservation le jour même (aller seulement)
       delaiMin: typeof t.regles.delaiMin === 'number' ? t.regles.delaiMin : 3, // heures minimum avant la prise en charge (réservation le jour même)
       acompte: (t.regles.acompte || 30) / 100, // part du prix payée en ligne si le client choisit l'acompte
