@@ -122,3 +122,6 @@ prix_jour;2027-03-20..2027-03-21;ALPEDHUEZ;deuxalpes oisans;;300;350;325;
 # prix_heure;date ou période;départs;destinations;de;à;Berline;Van Éco;V-Class;Vito => prix fixe si la prise en charge est dans ce créneau
 # Festival : Alpe d'Huez -> Grenoble (aéroport, gare, ville) après minuit
 prix_heure;2027-03-21..2027-03-28;GNB_AIR GNB_TRAIN;alpedhuez;00:00;05:00;;400;450;425;
+# hausse_depuis;date ou période;pourcentage;stations;vers => +X % quand le client PART de la station vers ces lieux
+# Festival : départs d'Alpe d'Huez vers les aéroports +20 %
+hausse_depuis;2027-03-20..2027-03-28;20;alpedhuez;LYS GVA GNB_AIR CMF_AIR BRON PARIS COTEAZUR
