@@ -124,4 +124,11 @@ prix_jour;2027-03-20..2027-03-21;ALPEDHUEZ;deuxalpes oisans;;300;350;325;
 prix_heure;2027-03-21..2027-03-28;GNB_AIR GNB_TRAIN;alpedhuez;00:00;05:00;;400;450;425;
 # hausse_depuis;date ou période;pourcentage;stations;vers => +X % quand le client PART de la station vers ces lieux
 # Festival : départs d'Alpe d'Huez vers les aéroports +20 %
-hausse_depuis;2027-03-20..2027-03-28;20;alpedhuez;LYS GVA GNB_AIR CMF_AIR BRON PARIS COTEAZUR
+hausse_depuis;2027-03-20..2027-03-28;20;alpedhuez;GVA GNB_AIR CMF_AIR BRON PARIS COTEAZUR
+# prix_depuis;date ou période;stations;vers;Berline;Van Éco;V-Class;Vito => prix fixe quand le client PART de la station vers ce lieu (vide en Berline = prix du Van Éco)
+# Festival : Alpe d'Huez -> Lyon aéroport
+prix_depuis;2027-03-20..2027-03-28;alpedhuez;LYS;;450;540;490;
+# ecart_depuis;date ou période;stations;vers;écart Berline;écart Vito;écart V-Class => quand le client PART de la station : prix = Van Éco + écart (Berline même le samedi ; vide = règle normale)
+# Festival : Alpe d'Huez -> Grenoble (aéroport, gare, ville) et Genève : Berline au prix du Van Éco, Vito +50 €, V-Class +80 € (30 € de plus que le Vito)
+ecart_depuis;2027-03-20..2027-03-28;alpedhuez;GNB_AIR GNB_TRAIN GVA;0;50;80
+ecart_depuis;2027-03-20..2027-03-28;alpedhuez;LYS;0;
