@@ -212,7 +212,18 @@ function calculerPrix(calc) {
   const JV = R.veille || {};
   const dm = new Date(aujourdhui + 'T12:00:00Z'); dm.setUTCDate(dm.getUTCDate() + 1);
   const veille = JV.pct && date === dm.toISOString().slice(0, 10) ? Math.round(aller * JV.pct) / 100 : 0;
-  let base = aller + jourMeme + veille + nuit(aller, dep, dest, date, calc.heure);
+  // Prix fixe selon l'heure de prise en charge (regles.csv prix_heure), ex. Alpe d'Huez -> Grenoble après minuit pendant le festival
+  const prixHeure = (d, a, jour, h) => {
+    const t = String(h || '').replace('h', ':');
+    if (!/^\d{2}:\d{2}$/.test(t) || !(veh >= 0 && veh <= 4)) return null;
+    const x = (R.prixHeure || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
+      && (!x.departs.length || x.departs.includes(d)) && (!x.dests.length || x.dests.includes(a)) && t >= x.de && t < x.a);
+    if (!x) return null;
+    const v = veh === 0 ? (x.prix[0] || x.prix[1]) : x.prix[veh];
+    return v || null;
+  };
+  const fixA = prixHeure(dep, dest, date, calc.heure);
+  let base = fixA !== null ? fixA : aller + jourMeme + veille + nuit(aller, dep, dest, date, calc.heure);
   if (retour) {
     // Le retour est calculé à SA date (samedi ou semaine) ; sans date de retour, on prend celle de l'aller
     const dateRet = /^\d{4}-\d{2}-\d{2}$/.test(calc.dateret || '') ? calc.dateret : date;
@@ -233,7 +244,8 @@ function calculerPrix(calc) {
     if (ret === null) return { erreur: 'trajet_sur_devis' };
     ret = hausse(ret, rDep, rDest, dateRet);
     if (!heureOk(rDep, rDest, dateRet, calc.heureRet)) return { erreur: 'horaire_hors_creneau' };
-    base += ret + nuit(ret, rDep, rDest, dateRet, calc.heureRet);
+    const fixR = prixHeure(rDep, rDest, dateRet, calc.heureRet);
+    base += fixR !== null ? fixR : ret + nuit(ret, rDep, rDest, dateRet, calc.heureRet);
   }
 
   const extras = Array.isArray(calc.extras) ? calc.extras : [];
