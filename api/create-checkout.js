@@ -257,7 +257,14 @@ function calculerPrix(calc) {
     const v = veh === 0 ? (x.prix[0] || x.prix[1]) : x.prix[veh];
     return v || null;
   };
-  const fixA = prixHeure(dep, dest, date, calc.heure, invAller);
+  // Sans heure choisie, quand le client part de la station : prix de nuit par défaut (retours du festival), comme sur les cartes du formulaire
+  const heureDef = (d, a, jour, h, inv) => {
+    if (!inv || /^\d{2}:\d{2}$/.test(String(h || '').replace('h', ':'))) return h;
+    const x = (R.prixHeure || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
+      && (!x.departs.length || x.departs.includes(d)) && (!x.dests.length || x.dests.includes(a)));
+    return x ? x.de : h;
+  };
+  const fixA = prixHeure(dep, dest, date, heureDef(dep, dest, date, calc.heure, invAller), invAller);
   let base = fixA !== null ? fixA : aller + jourMeme + veille + nuit(aller, dep, dest, date, calc.heure);
   if (retour) {
     // Le retour est calculé à SA date (samedi ou semaine) ; sans date de retour, on prend celle de l'aller
@@ -278,7 +285,7 @@ function calculerPrix(calc) {
     const ret = prixJambe(PRIX[rDep][rDest], rDep, rDest, dateRet, !invAller); // le retour se fait dans l'autre sens
     if (ret === null) return { erreur: 'trajet_sur_devis' };
     if (!heureOk(rDep, rDest, dateRet, calc.heureRet)) return { erreur: 'horaire_hors_creneau' };
-    const fixR = prixHeure(rDep, rDest, dateRet, calc.heureRet, !invAller);
+    const fixR = prixHeure(rDep, rDest, dateRet, heureDef(rDep, rDest, dateRet, calc.heureRet, !invAller), !invAller);
     base += fixR !== null ? fixR : ret + nuit(ret, rDep, rDest, dateRet, calc.heureRet);
   }
 
