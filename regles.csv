@@ -83,6 +83,7 @@ prix_min_jour;2027-02-20;;;;;;;
 prix_min_jour;2027-02-27;;;;;;;
 prix_min_jour;2027-03-06;;;;;;;
 prix_min_jour;2027-03-27;ALPEDHUEZ;deuxalpes oisans;;;;;
+prix_min_jour;2027-03-20;DEUXALPES OISANS ALPEDHUEZ;alpedhuez deuxalpes oisans;;;;;
 prix_min_jour;samedi;GNB_AIR GNB_TRAIN CMF_AIR CMF_TRAIN;alpedhuez deuxalpes oisans;;350;430;390;
 prix_min_jour;samedi;;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;450;550;500;
 prix_min_jour;dimanche;GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;450;430;
@@ -115,3 +116,5 @@ hausse_jour;2027-01-03;10;courchevel meribel valthorens menuires valmorel tignes
 prix_jour;samedi;GVA;alpedhuez deuxalpes oisans;;490;580;530;
 majoration_veille;20
 prix_jour;samedi;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;380;480;450;
+# Tomorrowland : week-end d'arrivée (20-21 mars), Alpe d'Huez <-> Deux Alpes / Oisans dans les deux sens, à toute heure
+prix_jour;2027-03-20..2027-03-21;DEUXALPES OISANS ALPEDHUEZ;alpedhuez deuxalpes oisans;;200;250;225;
