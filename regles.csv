@@ -117,4 +117,8 @@ prix_jour;samedi;GVA;alpedhuez deuxalpes oisans;;490;580;530;
 majoration_veille;20
 prix_jour;samedi;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;380;480;450;
 # Tomorrowland : week-end d'arrivée (20-21 mars), Alpe d'Huez <-> Deux Alpes / Oisans dans les deux sens, à toute heure
-prix_jour;2027-03-20..2027-03-21;DEUXALPES OISANS ALPEDHUEZ;alpedhuez deuxalpes oisans;;200;250;225;
+prix_jour;2027-03-20..2027-03-21;DEUXALPES OISANS;alpedhuez;;200;250;225;
+prix_jour;2027-03-20..2027-03-21;ALPEDHUEZ;deuxalpes oisans;;300;350;325;
+# prix_heure;date ou période;départs;destinations;de;à;Berline;Van Éco;V-Class;Vito => prix fixe si la prise en charge est dans ce créneau
+# Festival : Alpe d'Huez -> Grenoble (aéroport, gare, ville) après minuit
+prix_heure;2027-03-21..2027-03-28;GNB_AIR GNB_TRAIN;alpedhuez;00:00;05:00;;400;450;425;
