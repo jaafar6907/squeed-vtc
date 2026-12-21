@@ -44,7 +44,7 @@ function chargerTarifs() {
   if (prix.BRON_AIR && !prix.BRON) prix.BRON = prix.BRON_AIR;
   if (prix.BRON && !prix.BRON_AIR) prix.BRON_AIR = prix.BRON;
 
-  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, veille: { pct: 0 }, acompte: 30, acompteFixe: 0, delaiMin: 3, prixBerline: [], hausses: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
+  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, veille: { pct: 0 }, acompte: 30, acompteFixe: 0, delaiMin: 3, prixBerline: [], hausses: [], prixHeure: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
     dispo: { vclass_heure: 80, vclass_journee: 890, velar_heure: 120, heures_min: 2, heures_max: 12 }, supplements: [0, 0, 5, 20, 18, 0] };
   const SUPP = ['supplement_rehausseur', 'supplement_siege_enfant', 'supplement_siege_bebe',
     'supplement_support_ski', 'supplement_velo', 'supplement_fauteuil_roulant'];
@@ -87,6 +87,12 @@ function chargerTarifs() {
         const prix = [];
         for (let i = 0; i < VEHICULES; i++) prix.push(nombre(c[4 + i]));
         r.prixJour.push({ date: String(val).toLowerCase(), departs: liste(c[2]), dests: liste(c[3]), prix });
+      }
+      else if (cle === 'prix_heure' && /^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(val)) {
+        // prix_heure;date ou période;départs;destinations;de (HH:MM);à (HH:MM);Berline;Van Éco;V-Class;Vito => prix FIXE du trajet si la prise en charge est dans ce créneau
+        const liste = (x) => String(x || '').split(/[\s,|]+/).filter(Boolean);
+        const hh = (x) => { const m = String(x || '').match(/^(\d{1,2})[:h](\d{2})$/); return m ? m[1].padStart(2, '0') + ':' + m[2] : ''; };
+        if (hh(c[4]) && hh(c[5])) r.prixHeure.push({ date: val, departs: liste(c[2]), dests: liste(c[3]), de: hh(c[4]), a: hh(c[5]), prix: [nombre(c[6]), nombre(c[7]), nombre(c[8]), nombre(c[9]), null] });
       }
       else if (cle === 'horaire_jour' && /^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(val)) {
         // horaire_jour;date ou période;départs;destinations;de (HH:MM);à (HH:MM) => prise en charge en ligne seulement dans ce créneau
