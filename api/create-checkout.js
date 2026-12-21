@@ -165,11 +165,18 @@ function calculerPrix(calc) {
   if (date < hier) return { erreur: 'date_passee' };
 
   // Hausse en % sur le prix final du trajet certains jours (regles.csv, lignes hausse_jour)
-  const hausse = (p, d, a, jour, inv) => {
+  const hausse = (p, d, a, jour, inv, vv = veh) => {
     const h = (R.hausses || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
       && (!x.dests.length || x.dests.includes(a)) && (!x.departs.length || x.departs.includes(d)));
     let q = h ? Math.round(p * (100 + h.pct)) / 100 : p;
     // Trajet fait dans le sens station -> aéroport (regles.csv hausse_depuis) : inv = le client part de la station
+    if (inv && vv >= 0 && vv <= 4) {
+      // Prix fixe dans ce sens (regles.csv prix_depuis), ex. Huez -> Lyon aéroport pendant le festival
+      const f = (R.prixDepuis || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
+        && (!x.stations.length || x.stations.includes(a)) && (!x.vers.length || x.vers.includes(d)));
+      const v = f ? (vv === 0 ? (f.prix[0] || f.prix[1]) : f.prix[vv]) : null;
+      if (v) return v;
+    }
     if (inv) {
       const s = (R.haussesSens || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
         && (!x.stations.length || x.stations.includes(a)) && (!x.vers.length || x.vers.includes(d)));
@@ -179,9 +186,23 @@ function calculerPrix(calc) {
   };
   // Sens réel de l'aller : true quand le client part de la station (ex. Alpe d'Huez -> Lyon Aéroport, tarif LYS;alpedhuez)
   const invAller = calc.inverse === true || calc.inverse === '1' || calc.inverse === 1;
-  let aller = prixTrajet(ligne, veh, date, dest, R, dep);
+  // Écart sur le Van Éco dans le sens station -> lieu (regles.csv ecart_depuis) : Berline = Éco + écart, Vito = Éco + écart
+  const ecart = (d, a, jour, inv) => {
+    if (!inv || !(veh === 0 || veh === 2 || veh === 3)) return null;
+    const x = (R.ecartsSens || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
+      && (!x.stations.length || x.stations.includes(a)) && (!x.vers.length || x.vers.includes(d)));
+    if (!x) return null;
+    const e = veh === 0 ? x.berline : veh === 2 ? x.vclass : x.vito;
+    return typeof e === 'number' && !isNaN(e) ? e : null;
+  };
+  const prixJambe = (lg, d, a, jour, inv) => {
+    const e = ecart(d, a, jour, inv);
+    if (e !== null) { const eco = prixTrajet(lg, 1, jour, a, R, d); return eco === null ? null : hausse(eco, d, a, jour, inv, 1) + e; }
+    const p = prixTrajet(lg, veh, jour, a, R, d);
+    return p === null ? null : hausse(p, d, a, jour, inv);
+  };
+  let aller = prixJambe(ligne, dep, dest, date, invAller);
   if (aller === null) return { erreur: 'trajet_sur_devis' };
-  aller = hausse(aller, dep, dest, date, invAller);
   // Créneau horaire imposé certains jours (regles.csv, lignes horaire_jour), ex. retours du festival entre 00:00 et 04:00
   const regleH = (d, a, jour) => (R.horaires || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
       && (!x.departs.length || x.departs.includes(d)) && (!x.dests.length || x.dests.includes(a)));
@@ -222,7 +243,12 @@ function calculerPrix(calc) {
   const dm = new Date(aujourdhui + 'T12:00:00Z'); dm.setUTCDate(dm.getUTCDate() + 1);
   const veille = JV.pct && date === dm.toISOString().slice(0, 10) ? Math.round(aller * JV.pct) / 100 : 0;
   // Prix fixe selon l'heure de prise en charge (regles.csv prix_heure), ex. Alpe d'Huez -> Grenoble après minuit pendant le festival
-  const prixHeure = (d, a, jour, h) => {
+  const prixHeure = (d, a, jour, h, inv) => {
+    const e = ecart(d, a, jour, inv);
+    if (e !== null) { const f = prixHeureVeh(d, a, jour, h, 1); return f === null ? null : f + e; }
+    return prixHeureVeh(d, a, jour, h, veh);
+  };
+  const prixHeureVeh = (d, a, jour, h, veh) => {
     const t = String(h || '').replace('h', ':');
     if (!/^\d{2}:\d{2}$/.test(t) || !(veh >= 0 && veh <= 4)) return null;
     const x = (R.prixHeure || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
@@ -231,7 +257,7 @@ function calculerPrix(calc) {
     const v = veh === 0 ? (x.prix[0] || x.prix[1]) : x.prix[veh];
     return v || null;
   };
-  const fixA = prixHeure(dep, dest, date, calc.heure);
+  const fixA = prixHeure(dep, dest, date, calc.heure, invAller);
   let base = fixA !== null ? fixA : aller + jourMeme + veille + nuit(aller, dep, dest, date, calc.heure);
   if (retour) {
     // Le retour est calculé à SA date (samedi ou semaine) ; sans date de retour, on prend celle de l'aller
@@ -249,11 +275,10 @@ function calculerPrix(calc) {
       const iD = String(dest).toUpperCase(), iA = String(dep).toLowerCase();
       if (PRIX[iD] && PRIX[iD][iA]) { rDep = iD; rDest = iA; } else { rDep = dep; rDest = dest; }
     }
-    let ret = prixTrajet(PRIX[rDep][rDest], veh, dateRet, rDest, R, rDep);
+    const ret = prixJambe(PRIX[rDep][rDest], rDep, rDest, dateRet, !invAller); // le retour se fait dans l'autre sens
     if (ret === null) return { erreur: 'trajet_sur_devis' };
-    ret = hausse(ret, rDep, rDest, dateRet, !invAller); // le retour se fait dans l'autre sens
     if (!heureOk(rDep, rDest, dateRet, calc.heureRet)) return { erreur: 'horaire_hors_creneau' };
-    const fixR = prixHeure(rDep, rDest, dateRet, calc.heureRet);
+    const fixR = prixHeure(rDep, rDest, dateRet, calc.heureRet, !invAller);
     base += fixR !== null ? fixR : ret + nuit(ret, rDep, rDest, dateRet, calc.heureRet);
   }
 
