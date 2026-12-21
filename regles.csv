@@ -114,3 +114,4 @@ hausse_jour;2027-01-03;10;courchevel meribel valthorens menuires valmorel tignes
 prix_jour;samedi;GVA;alpedhuez deuxalpes oisans;;490;580;530;
 majoration_veille;20
 prix_jour;samedi;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;380;480;450;
+prix_min_jour;2027-03-27;ALPEDHUEZ;deuxalpes oisans;;;;;
