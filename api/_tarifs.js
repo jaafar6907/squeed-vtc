@@ -44,7 +44,7 @@ function chargerTarifs() {
   if (prix.BRON_AIR && !prix.BRON) prix.BRON = prix.BRON_AIR;
   if (prix.BRON && !prix.BRON_AIR) prix.BRON_AIR = prix.BRON;
 
-  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, veille: { pct: 0 }, acompte: 30, acompteFixe: 0, delaiMin: 3, prixBerline: [], hausses: [], prixHeure: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
+  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, veille: { pct: 0 }, acompte: 30, acompteFixe: 0, delaiMin: 3, prixBerline: [], hausses: [], haussesSens: [], prixHeure: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
     dispo: { vclass_heure: 80, vclass_journee: 890, velar_heure: 120, heures_min: 2, heures_max: 12 }, supplements: [0, 0, 5, 20, 18, 0] };
   const SUPP = ['supplement_rehausseur', 'supplement_siege_enfant', 'supplement_siege_bebe',
     'supplement_support_ski', 'supplement_velo', 'supplement_fauteuil_roulant'];
@@ -109,6 +109,11 @@ function chargerTarifs() {
         // ajout_jour;AAAA-MM-JJ;montant en € ajouté par véhicule et par trajet;destinations (vide = toutes);départs (vide = tous)
         const eur = parseFloat(String(c[2] || '').replace(',', '.'));
         if (eur) r.ajouts.push({ date: val, eur, dests: String(c[3] || '').split(/[\s,|]+/).filter(Boolean), departs: String(c[4] || '').split(/[\s,|]+/).filter(Boolean) });
+      }
+      else if (cle === 'hausse_depuis' && /^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(val)) {
+        // hausse_depuis;date ou période;pourcentage;stations;vers (codes de départ, ex. LYS GVA) => +X % quand le client PART de la station vers ces lieux (ex. retours du festival vers les aéroports)
+        const pct = parseFloat(String(c[2] || '').replace(',', '.'));
+        if (pct) r.haussesSens.push({ date: val, pct, stations: String(c[3] || '').split(/[\s,|]+/).filter(Boolean), vers: String(c[4] || '').split(/[\s,|]+/).filter(Boolean) });
       }
       else if (cle === 'hausse_jour' && /^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(val)) {
         // hausse_jour;date ou période;pourcentage;destinations (vide = toutes);départs (vide = tous) => +X % sur le prix FINAL du trajet ce jour-là (après tous les autres prix)
