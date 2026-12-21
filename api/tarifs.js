@@ -29,6 +29,7 @@ module.exports = function handler(req, res) {
       acompteFixe: t.regles.acompteFixe || 0, // acompte en € fixe (prioritaire sur le pourcentage)
       prixMin: t.regles.prixMin || [],     // prix minimum certains jours (lignes prix_min_jour)   // créneaux de prise en charge imposés (lignes horaire_jour)   // jours sans prix en ligne (lignes sur_devis_jour)
       hausses: t.regles.hausses || [], // +X % sur le prix final certains jours
+      haussesSens: t.regles.haussesSens || [], // +X % quand le client part de la station (ex. retours du festival vers les aéroports)
       remises: t.regles.remises.map((x) => ({ date: x.date, pct: x.pct / 100, dests: x.dests, departs: x.departs })),
       supplements: t.regles.supplements,
     });
