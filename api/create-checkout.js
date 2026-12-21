@@ -165,14 +165,23 @@ function calculerPrix(calc) {
   if (date < hier) return { erreur: 'date_passee' };
 
   // Hausse en % sur le prix final du trajet certains jours (regles.csv, lignes hausse_jour)
-  const hausse = (p, d, a, jour) => {
+  const hausse = (p, d, a, jour, inv) => {
     const h = (R.hausses || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
       && (!x.dests.length || x.dests.includes(a)) && (!x.departs.length || x.departs.includes(d)));
-    return h ? Math.round(p * (100 + h.pct)) / 100 : p;
+    let q = h ? Math.round(p * (100 + h.pct)) / 100 : p;
+    // Trajet fait dans le sens station -> aéroport (regles.csv hausse_depuis) : inv = le client part de la station
+    if (inv) {
+      const s = (R.haussesSens || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
+        && (!x.stations.length || x.stations.includes(a)) && (!x.vers.length || x.vers.includes(d)));
+      if (s) q = Math.round(q * (100 + s.pct) / 100); // arrondi à l'euro
+    }
+    return q;
   };
+  // Sens réel de l'aller : true quand le client part de la station (ex. Alpe d'Huez -> Lyon Aéroport, tarif LYS;alpedhuez)
+  const invAller = calc.inverse === true || calc.inverse === '1' || calc.inverse === 1;
   let aller = prixTrajet(ligne, veh, date, dest, R, dep);
   if (aller === null) return { erreur: 'trajet_sur_devis' };
-  aller = hausse(aller, dep, dest, date);
+  aller = hausse(aller, dep, dest, date, invAller);
   // Créneau horaire imposé certains jours (regles.csv, lignes horaire_jour), ex. retours du festival entre 00:00 et 04:00
   const regleH = (d, a, jour) => (R.horaires || []).find((x) => (x.date === jour || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
       && (!x.departs.length || x.departs.includes(d)) && (!x.dests.length || x.dests.includes(a)));
@@ -242,7 +251,7 @@ function calculerPrix(calc) {
     }
     let ret = prixTrajet(PRIX[rDep][rDest], veh, dateRet, rDest, R, rDep);
     if (ret === null) return { erreur: 'trajet_sur_devis' };
-    ret = hausse(ret, rDep, rDest, dateRet);
+    ret = hausse(ret, rDep, rDest, dateRet, !invAller); // le retour se fait dans l'autre sens
     if (!heureOk(rDep, rDest, dateRet, calc.heureRet)) return { erreur: 'horaire_hors_creneau' };
     const fixR = prixHeure(rDep, rDest, dateRet, calc.heureRet);
     base += fixR !== null ? fixR : ret + nuit(ret, rDep, rDest, dateRet, calc.heureRet);
