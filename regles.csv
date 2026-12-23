@@ -135,3 +135,10 @@ prix_depuis;2027-03-20..2027-03-28;alpedhuez;LYS;;450;540;490;
 # Festival : Alpe d'Huez -> Grenoble (aéroport, gare, ville) et Genève : Berline au prix du Van Éco, Vito +50 €, V-Class +80 € (30 € de plus que le Vito)
 ecart_depuis;2027-03-20..2027-03-28;alpedhuez;GNB_AIR GNB_TRAIN GVA;0;50;80
 ecart_depuis;2027-03-20..2027-03-28;alpedhuez;LYS;0;
+# prix_min_final;date;départs;destinations;Berline;Van Éco;V-Class;Vito => prix MINIMUM du trajet après toutes les hausses (vide en Berline = minimum du Van Éco)
+# Samedis de février et 1er samedi de mars : minimum 500 / 550 / 600 vers les stations, départs de Grenoble, Lyon et Genève
+prix_min_final;2027-02-06;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
+prix_min_final;2027-02-13;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
+prix_min_final;2027-02-20;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
+prix_min_final;2027-02-27;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
+prix_min_final;2027-03-06;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
