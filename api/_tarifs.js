@@ -44,7 +44,7 @@ function chargerTarifs() {
   if (prix.BRON_AIR && !prix.BRON) prix.BRON = prix.BRON_AIR;
   if (prix.BRON && !prix.BRON_AIR) prix.BRON_AIR = prix.BRON;
 
-  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, veille: { pct: 0 }, acompte: 30, acompteFixe: 0, delaiMin: 3, prixBerline: [], hausses: [], haussesSens: [], prixDepuis: [], ecartsSens: [], prixHeure: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
+  const r = { majo: 20, samedis: [], saison: { pct: 0, debut: '', fin: '' }, remises: [], ajouts: [], surDevis: [], horaires: [], prixMin: [], prixMinFinal: [], nuit: { pct: 20, de: '20:00', a: '06:00' }, jourMeme: { pct: 20, jours: ['samedi'] }, veille: { pct: 0 }, acompte: 30, acompteFixe: 0, delaiMin: 3, prixBerline: [], hausses: [], haussesSens: [], prixDepuis: [], ecartsSens: [], prixHeure: [], prixJour: [], sansBerline: { debut: '', fin: '' }, groupesVclass: [],
     dispo: { vclass_heure: 80, vclass_journee: 890, velar_heure: 120, heures_min: 2, heures_max: 12 }, supplements: [0, 0, 5, 20, 18, 0] };
   const SUPP = ['supplement_rehausseur', 'supplement_siege_enfant', 'supplement_siege_bebe',
     'supplement_support_ski', 'supplement_velo', 'supplement_fauteuil_roulant'];
@@ -73,6 +73,11 @@ function chargerTarifs() {
         const liste = (x) => String(x || '').split(/[\s,|]+/).filter(Boolean);
         const pb = nombre(c[4]);
         if (pb) r.prixBerline.push({ date: String(val).toLowerCase(), departs: liste(c[2]), dests: liste(c[3]), prix: pb });
+      }
+      else if (cle === 'prix_min_final' && (/^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(val) || /^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/i.test(val))) {
+        // prix_min_final;date, période ou jour;départs;destinations;Berline;Van Éco;V-Class;Vito => prix MINIMUM du trajet APRÈS toutes les hausses (ex. +30 % des samedis de février)
+        const liste = (x) => String(x || '').split(/[\s,|]+/).filter(Boolean);
+        r.prixMinFinal.push({ date: String(val).toLowerCase(), departs: liste(c[2]), dests: liste(c[3]), prix: [nombre(c[4]), nombre(c[5]), nombre(c[6]), nombre(c[7]), null] });
       }
       else if (cle === 'prix_min_jour' && (/^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(val) || /^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/i.test(val))) {
         // prix_min_jour;date, période ou jour;départs;destinations;Berline;Van Éco;V-Class;Vito;Sprinter => prix MINIMUM par trajet ce jour-là
