@@ -85,6 +85,8 @@ prix_min_jour;2027-03-06;;;;;;;
 prix_min_jour;2027-03-27;ALPEDHUEZ;deuxalpes oisans;;;;;
 prix_min_jour;2027-03-20;DEUXALPES OISANS ALPEDHUEZ;alpedhuez deuxalpes oisans;;;;;
 prix_min_jour;samedi;GNB_AIR GNB_TRAIN CMF_AIR CMF_TRAIN;alpedhuez deuxalpes oisans;;350;430;390;
+# Chambéry, samedis normaux : Courchevel, Méribel, Val Thorens, Les Menuires, Valmorel à 400 / 450 / 490 (Éco / Vito / V-Class)
+prix_min_jour;samedi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires valmorel;;400;490;450;
 prix_min_jour;samedi;;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;450;550;500;
 prix_min_jour;dimanche;GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;450;430;
 # Dimanches : minimum Grenoble <-> Alpe d'Huez / Deux Alpes / villages de l'Oisans (Berline = Van Éco)
