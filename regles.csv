@@ -87,6 +87,8 @@ prix_min_jour;2027-03-20;DEUXALPES OISANS ALPEDHUEZ;alpedhuez deuxalpes oisans;;
 prix_min_jour;samedi;GNB_AIR GNB_TRAIN CMF_AIR CMF_TRAIN;alpedhuez deuxalpes oisans;;350;430;390;
 prix_min_jour;samedi;;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;450;550;500;
 prix_min_jour;dimanche;GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;450;430;
+# Dimanches : minimum Grenoble <-> Alpe d'Huez / Deux Alpes / villages de l'Oisans (Berline = Van Éco)
+prix_min_jour;dimanche;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;300;360;330;
 remise_jour;2026-12-26;35;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;CMF_AIR CMF_TRAIN
 remise_jour;2027-01-02;35;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;CMF_AIR CMF_TRAIN
 remise_jour;2026-12-26;25;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier
