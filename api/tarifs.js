@@ -27,6 +27,7 @@ module.exports = function handler(req, res) {
       delaiMin: typeof t.regles.delaiMin === 'number' ? t.regles.delaiMin : 3, // heures minimum avant la prise en charge (réservation le jour même)
       acompte: (t.regles.acompte || 30) / 100, // part du prix payée en ligne si le client choisit l'acompte
       acompteFixe: t.regles.acompteFixe || 0, // acompte en € fixe (prioritaire sur le pourcentage)
+      prixMinFinal: t.regles.prixMinFinal || [], // minimum après toutes les hausses (lignes prix_min_final)
       prixMin: t.regles.prixMin || [],     // prix minimum certains jours (lignes prix_min_jour)   // créneaux de prise en charge imposés (lignes horaire_jour)   // jours sans prix en ligne (lignes sur_devis_jour)
       hausses: t.regles.hausses || [], // +X % sur le prix final certains jours
       prixDepuis: t.regles.prixDepuis || [], // prix fixe quand le client part de la station (ex. Huez -> Lyon aéroport)
