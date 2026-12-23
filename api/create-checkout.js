@@ -195,11 +195,21 @@ function calculerPrix(calc) {
     const e = veh === 0 ? x.berline : veh === 2 ? x.vclass : x.vito;
     return typeof e === 'number' && !isNaN(e) ? e : null;
   };
+  // Minimum après toutes les hausses (regles.csv prix_min_final), ex. samedis de février : 500 / 550 / 600
+  const minFinal = (q, d, a, jour) => {
+    if (q === null || !(veh >= 0 && veh <= 3) || !/^\d{4}-\d{2}-\d{2}$/.test(jour || '')) return q;
+    const p = jour.split('-'), jr = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][new Date(+p[0], +p[1] - 1, +p[2]).getDay()];
+    const x = (R.prixMinFinal || []).find((x) => (x.date === jour || x.date === jr || (x.date.includes('..') && jour >= x.date.split('..')[0] && jour <= x.date.split('..')[1]))
+      && (!x.departs.length || x.departs.includes(d)) && (!x.dests.length || x.dests.includes(a)));
+    if (!x) return q;
+    const m = veh === 0 ? (x.prix[0] || x.prix[1]) : x.prix[veh];
+    return m && q < m ? m : q;
+  };
   const prixJambe = (lg, d, a, jour, inv) => {
     const e = ecart(d, a, jour, inv);
-    if (e !== null) { const eco = prixTrajet(lg, 1, jour, a, R, d); return eco === null ? null : hausse(eco, d, a, jour, inv, 1) + e; }
+    if (e !== null) { const eco = prixTrajet(lg, 1, jour, a, R, d); return eco === null ? null : minFinal(hausse(eco, d, a, jour, inv, 1) + e, d, a, jour); }
     const p = prixTrajet(lg, veh, jour, a, R, d);
-    return p === null ? null : hausse(p, d, a, jour, inv);
+    return p === null ? null : minFinal(hausse(p, d, a, jour, inv), d, a, jour);
   };
   let aller = prixJambe(ligne, dep, dest, date, invAller);
   if (aller === null) return { erreur: 'trajet_sur_devis' };
