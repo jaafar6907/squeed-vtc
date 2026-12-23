@@ -1,146 +1,175 @@
-cle;valeur;explication
-acompte_fixe;100;acompte payé en ligne en € (0 = utiliser le pourcentage)
-majoration_nuit;0;majoration de nuit en % (0 = aucune)
-groupe_vclass;;courchevel;;
-saison_samedi_pourcent;0;% ajouté au prix de TOUS les samedis entre les 2 dates ci-dessous (0 = aucune)
-saison_debut;2026-12-26;premier jour de la période (AAAA-MM-JJ)
-saison_fin;2027-03-31;dernier jour de la période (AAAA-MM-JJ)
-sans_berline_samedi_debut;2026-12-26;pas de berline les SAMEDIS vers les stations de ski entre ces 2 dates
-sans_berline_samedi_fin;2027-04-14;
-majoration_samedi_vacances;0;% ajouté au prix du SAMEDI vers les stations, les samedis listés ci-dessous
-samedi_vacances;2026-12-26;une ligne par samedi de forte demande (format AAAA-MM-JJ)
-samedi_vacances;2027-01-02;
-samedi_vacances;2027-02-06;
-samedi_vacances;2027-02-13;
-samedi_vacances;2027-02-20;
-samedi_vacances;2027-02-27;
-samedi_vacances;2027-03-06;
-# prix_jour;date (ou un jour : dimanche = tous les dimanches);départs;destinations;Berline;Van Éco;V-Class;Vito;Sprinter (ALLER SIMPLE ; case vide = prix habituel du samedi)
-prix_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;deuxalpes;400;400;495;450;
-prix_jour;2026-12-05;GNB_AIR GNB_TRAIN;deuxalpes;230;288;316;305;
-prix_jour;2026-12-05;CMF_AIR CMF_TRAIN;deuxalpes;276;293;328;316;
-prix_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;alpedhuez oisans;400;400;495;450;
-prix_jour;2026-12-05;GNB_AIR GNB_TRAIN;alpedhuez oisans;200;250;275;265;
-prix_jour;2026-12-05;CMF_AIR CMF_TRAIN;alpedhuez oisans;240;255;285;275;
-prix_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;deuxalpes;400;400;495;450;
-prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;deuxalpes;230;288;316;305;
-prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;deuxalpes;276;293;328;316;
-prix_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez oisans;400;400;495;450;
-prix_jour;2026-12-12;GNB_AIR GNB_TRAIN;alpedhuez oisans;200;250;275;265;
-prix_jour;2026-12-12;CMF_AIR CMF_TRAIN;alpedhuez oisans;240;255;285;275;
-prix_jour;2026-12-19;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;300;300;390;340;
-prix_jour;2026-12-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
-prix_jour;2026-12-13;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
-prix_jour;2026-12-20;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;200;247.5;275;265;
-prix_jour;dimanche;CMF_AIR CMF_TRAIN;alpedhuez oisans deuxalpes;245;275;305;295;
-prix_jour;2027-02-06;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
-prix_jour;2027-02-13;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
-prix_jour;2027-02-20;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
-prix_jour;2027-02-27;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;450;425;
-sur_devis_jour;samedi dimanche;DEUXALPES ALPEDHUEZ;alpedhuez deuxalpes
-sur_devis_jour;2027-03-20..2027-03-27;DEUXALPES ALPEDHUEZ;alpedhuez deuxalpes
-prix_jour;2027-03-21..2027-03-26;DEUXALPES OISANS;alpedhuez;;200;250;225;
-prix_jour;2027-03-22..2027-03-27;ALPEDHUEZ;deuxalpes oisans;;300;350;325;
-horaire_jour;2027-03-22..2027-03-27;ALPEDHUEZ;deuxalpes oisans;00:00;04:00
-prix_jour;lundi;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE;valthorens;;349;;;
-prix_jour;mardi;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE;valthorens;;349;;;
-prix_jour;mercredi;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE;valthorens;;349;;;
-prix_jour;jeudi;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE;valthorens;;349;;;
-prix_jour;vendredi;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE;valthorens;;349;;;
-prix_jour;2026-12-26;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;450;550;500;
-prix_jour;2027-01-02;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;450;550;500;
-prix_jour;2027-02-07;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;290;350;330;
-prix_jour;2027-02-14;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;290;350;330;
-prix_jour;2027-02-21;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;290;350;330;
-prix_jour;2027-02-28;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;290;350;330;
-prix_jour;lundi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;275;295;285;
-prix_jour;mardi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;275;295;285;
-prix_jour;mercredi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;275;295;285;
-prix_jour;jeudi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;275;295;285;
-prix_jour;vendredi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;275;295;285;
-prix_jour;2026-12-26;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;490;450;
-prix_jour;2027-01-02;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;400;490;450;
-supplement_rehausseur;0;€ (0 = gratuit)
-supplement_siege_enfant;0;€
-supplement_siege_bebe;5;€
-supplement_support_ski;20;€
-supplement_velo;18;€
-supplement_fauteuil_roulant;0;€
-remise_jour;2026-12-05;15;deuxalpes
-remise_jour;2026-12-12;15;deuxalpes
-remise_jour;2027-03-20;20;alpedhuez oisans deuxalpes
-remise_jour;2027-03-27;20;alpedhuez oisans deuxalpes
-prix_min_jour;2026-12-27;GVA LYS GNB_AIR CMF_AIR BRON BRON_AIR;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;470;450;
-prix_min_jour;2027-01-03;GVA LYS GNB_AIR CMF_AIR BRON BRON_AIR;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;470;450;
-prix_min_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;alpedhuez oisans deuxalpes;;;;;
-prix_min_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez oisans deuxalpes;;;;;
-prix_min_jour;2026-12-19;GNB_AIR GNB_TRAIN;;;;;;
-prix_min_jour;2026-12-26;;;;;;;
-prix_min_jour;2027-01-02;;;;;;;
-prix_min_jour;2027-02-06;;;;;;;
-prix_min_jour;2027-02-13;;;;;;;
-prix_min_jour;2027-02-20;;;;;;;
-prix_min_jour;2027-02-27;;;;;;;
-prix_min_jour;2027-03-06;;;;;;;
-prix_min_jour;2027-03-27;ALPEDHUEZ;deuxalpes oisans;;;;;
-prix_min_jour;2027-03-20;DEUXALPES OISANS ALPEDHUEZ;alpedhuez deuxalpes oisans;;;;;
-prix_min_jour;samedi;GNB_AIR GNB_TRAIN CMF_AIR CMF_TRAIN;alpedhuez deuxalpes oisans;;350;430;390;
-# Chambéry, samedis normaux : Courchevel, Méribel, Val Thorens, Les Menuires, Valmorel à 400 / 450 / 490 (Éco / Vito / V-Class)
-prix_min_jour;samedi;CMF_AIR CMF_TRAIN;courchevel meribel valthorens menuires valmorel;;400;490;450;
-prix_min_jour;samedi;;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;450;550;500;
-prix_min_jour;dimanche;GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;450;430;
-# Dimanches : minimum Grenoble <-> Alpe d'Huez / Deux Alpes / villages de l'Oisans (Berline = Van Éco)
-prix_min_jour;dimanche;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;300;360;330;
-remise_jour;2026-12-26;35;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;CMF_AIR CMF_TRAIN
-remise_jour;2027-01-02;35;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;CMF_AIR CMF_TRAIN
-remise_jour;2026-12-26;25;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier
-remise_jour;2027-01-02;25;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier
-remise_jour;2026-12-05;20
-prix_jour;dimanche;LYS LYONCENTRE;megeve;;350;430;400;
-majoration_jour_meme;30
-jour_meme_jours;lundi mardi mercredi jeudi vendredi samedi dimanche
-prix_jour;dimanche;LYS PARTDIEU LYONCENTRE;alpedhuez deuxalpes oisans;;380;430;400;
-prix_berline_jour;dimanche;LYS PARTDIEU LYONCENTRE;alpedhuez deuxalpes oisans;350
-prix_jour;dimanche;LYS PARTDIEU LYONCENTRE;serrechevalier;;450;525;495;
-prix_jour;dimanche;LYS PARTDIEU LYONCENTRE GVA;serrechevalier;;450;525;495;
-# Paris CDG / Orly -> stations : prix fixe toute l'année (Vito 1950, V-Class 2100), sans majoration de samedi ni de vacances
-prix_jour;2026-12-01..2027-12-31;PARIS;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier;;;2100;1950;
-# Nice / Cannes / Monaco -> stations : prix fixe toute l'année (Vito 1300, V-Class 1450)
-prix_jour;2026-12-01..2027-12-31;COTEAZUR;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier;;;1450;1300;
-# hausse_jour;date;pourcentage;destinations;départs => +X % sur le prix final ce jour-là (s'ajoute à toutes les autres règles)
-# Samedis de février et 6 mars : +30 % sur TOUS les trajets (toutes destinations, tous départs, prix fixes compris)
-hausse_jour;2027-02-06;30
-hausse_jour;2027-02-13;30
-hausse_jour;2027-02-20;30
-hausse_jour;2027-02-27;30
-hausse_jour;2027-03-06;30
-hausse_jour;2026-12-26;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
-hausse_jour;2026-12-27;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
-hausse_jour;2027-01-02;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
-hausse_jour;2027-01-03;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
-prix_jour;samedi;GVA;alpedhuez deuxalpes oisans;;490;580;530;
-majoration_veille;20
-prix_jour;samedi;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;380;480;450;
-# Tomorrowland : week-end d'arrivée (20-21 mars), Alpe d'Huez <-> Deux Alpes / Oisans dans les deux sens, à toute heure
-prix_jour;2027-03-20..2027-03-21;DEUXALPES OISANS;alpedhuez;;200;250;225;
-prix_jour;2027-03-20..2027-03-21;ALPEDHUEZ;deuxalpes oisans;;300;350;325;
-# prix_heure;date ou période;départs;destinations;de;à;Berline;Van Éco;V-Class;Vito => prix fixe si la prise en charge est dans ce créneau
-# Festival : Alpe d'Huez -> Grenoble (aéroport, gare, ville) après minuit
-prix_heure;2027-03-21..2027-03-28;GNB_AIR GNB_TRAIN;alpedhuez;00:00;05:00;;400;450;425;
-# hausse_depuis;date ou période;pourcentage;stations;vers => +X % quand le client PART de la station vers ces lieux
-# Festival : départs d'Alpe d'Huez vers les aéroports +20 %
-hausse_depuis;2027-03-20..2027-03-28;20;alpedhuez;GVA GNB_AIR CMF_AIR BRON PARIS COTEAZUR
-# prix_depuis;date ou période;stations;vers;Berline;Van Éco;V-Class;Vito => prix fixe quand le client PART de la station vers ce lieu (vide en Berline = prix du Van Éco)
-# Festival : Alpe d'Huez -> Lyon aéroport
-prix_depuis;2027-03-20..2027-03-28;alpedhuez;LYS;;450;540;490;
-# ecart_depuis;date ou période;stations;vers;écart Berline;écart Vito;écart V-Class => quand le client PART de la station : prix = Van Éco + écart (Berline même le samedi ; vide = règle normale)
-# Festival : Alpe d'Huez -> Grenoble (aéroport, gare, ville) et Genève : Berline au prix du Van Éco, Vito +50 €, V-Class +80 € (30 € de plus que le Vito)
-ecart_depuis;2027-03-20..2027-03-28;alpedhuez;GNB_AIR GNB_TRAIN GVA;0;50;80
-ecart_depuis;2027-03-20..2027-03-28;alpedhuez;LYS;0;
-# prix_min_final;date;départs;destinations;Berline;Van Éco;V-Class;Vito => prix MINIMUM du trajet après toutes les hausses (vide en Berline = minimum du Van Éco)
-# Samedis de février et 1er samedi de mars : minimum 500 / 550 / 600 vers les stations, départs de Grenoble, Lyon et Genève
-prix_min_final;2027-02-06;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
-prix_min_final;2027-02-13;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
-prix_min_final;2027-02-20;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
-prix_min_final;2027-02-27;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
-prix_min_final;2027-03-06;GNB_AIR GNB_TRAIN LYS PARTDIEU LYONCENTRE BRON BRON_AIR GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;500;600;550;
+cle_depart;cle_destination;Départ;Destination;Semaine Berline;Semaine Van Éco;Semaine V-Class;Semaine Vito;Semaine Sprinter;Samedi Berline;Samedi Van Éco;Samedi V-Class;Samedi Vito;Samedi Sprinter
+LYS;courchevel;Aéroport Lyon (LYS);Courchevel;350;370;450;400;1250;440;415;490;460;1250
+LYS;meribel;Aéroport Lyon (LYS);Méribel;350;370;416;390;1250;440;415;490;460;1250
+LYS;valthorens;Aéroport Lyon (LYS);Val Thorens;350;370;416;390;1250;440;415;490;460;1250
+LYS;menuires;Aéroport Lyon (LYS);Les Menuires;350;370;416;390;1250;440;415;490;460;1250
+LYS;valmorel;Aéroport Lyon (LYS);Valmorel;350;370;416;390;1250;440;415;490;460;1250
+LYS;tignes;Aéroport Lyon (LYS);Tignes;380;420;470;440;1250;420;470;550;520;1250
+LYS;valdisere;Aéroport Lyon (LYS);Val d'Isère;380;420;470;440;1250;420;470;550;520;1250
+LYS;lesarcs;Aéroport Lyon (LYS);Les Arcs;380;420;470;440;1250;420;470;550;520;1250
+LYS;laplagne;Aéroport Lyon (LYS);La Plagne;380;420;470;440;1250;420;470;550;520;1250
+LYS;rosiere;Aéroport Lyon (LYS);La Rosière;380;420;470;440;1250;420;470;550;520;1250
+LYS;megeve;Aéroport Lyon (LYS);Megève;300;350;390;370;1250;400;400;500;480;1250
+LYS;chamonix;Aéroport Lyon (LYS);Chamonix;350;390;470;450;1250;400;440;550;520;1250
+LYS;alpedhuez;Aéroport Lyon (LYS);Alpe d'Huez;290;290;390;350;1250;300;380;450;420;1250
+LYS;deuxalpes;Aéroport Lyon (LYS);Les Deux Alpes;290;290;390;350;1250;300;380;450;420;1250
+LYS;oisans;Aéroport Lyon (LYS);Villages de l'Oisans;290;290;390;350;1250;300;380;450;420;1250
+LYS;serrechevalier;Aéroport Lyon (LYS);Serre Chevalier;350;400;490;470;1250;400;450;550;530;1250
+LYS;lyon_ville;Aéroport Lyon (LYS);Lyon centre-ville;60;70;100;80;250;60;70;100;80;250
+LYS;vienne;Aéroport Lyon (LYS);Vienne;60;80;110;90;250;60;80;110;90;250
+LYS;saint_etienne;Aéroport Lyon (LYS);Saint-Étienne;120;140;220;200;;120;140;220;200;
+LYS;bourg_en_bresse;Aéroport Lyon (LYS);Bourg-en-Bresse;120;140;220;200;;120;140;220;200;
+LYS;chambery_ville;Aéroport Lyon (LYS);Chambéry ville;160;180;260;240;;160;180;260;240;
+LYS;grenoble_ville;Aéroport Lyon (LYS);Grenoble ville;160;180;260;240;;160;180;260;240;
+LYS;valence;Aéroport Lyon (LYS);Valence;200;240;320;300;;200;240;320;300;
+LYS;annecy;Aéroport Lyon (LYS);Annecy;200;240;320;300;;200;240;320;300;
+LYS;roanne;Aéroport Lyon (LYS);Roanne;200;240;320;300;;200;240;320;300;
+LYS;geneve_ville;Aéroport Lyon (LYS);Genève ville;260;290;450;400;950;260;290;450;400;950
+LYS;geneve_airport;Aéroport Lyon (LYS);Genève aéroport;280;300;450;400;950;280;300;450;400;950
+LYS;dijon;Aéroport Lyon (LYS);Dijon;390;420;550;500;;390;420;550;500;
+LYS;marseille_ville;Aéroport Lyon (LYS);Marseille;650;750;1000;900;1950;650;750;1000;900;1950
+LYS;paris_ville;Aéroport Lyon (LYS);Paris;850;1000;1350;1200;2900;850;1000;1350;1200;2900
+LYS;paris_cdg;Aéroport Lyon (LYS);Paris CDG / Orly;850;1000;1350;1200;2900;850;1000;1350;1200;2900
+LYS;st_tropez;Aéroport Lyon (LYS);Saint-Tropez;800;850;1100;1000;;800;850;1100;1000;
+LYS;cannes_ville;Aéroport Lyon (LYS);Cannes;800;850;1100;1000;;800;850;1100;1000;
+BRON;courchevel;Aéroport Lyon-Bron (LYN);Courchevel;;;550;500;1250;;;550;500;1250
+BRON;valdisere;Aéroport Lyon-Bron (LYN);Val d'Isère;;;600;550;1300;;;600;550;1300
+PARTDIEU;courchevel;Gare Lyon Part-Dieu;Courchevel;350;370;450;400;1250;440;415;490;460;1250
+PARTDIEU;meribel;Gare Lyon Part-Dieu;Méribel;350;370;416;390;1250;440;415;490;460;1250
+PARTDIEU;valthorens;Gare Lyon Part-Dieu;Val Thorens;350;370;416;390;1250;440;415;490;460;1250
+PARTDIEU;menuires;Gare Lyon Part-Dieu;Les Menuires;350;370;416;390;1250;440;415;490;460;1250
+PARTDIEU;valmorel;Gare Lyon Part-Dieu;Valmorel;350;370;416;390;1250;440;415;490;460;1250
+PARTDIEU;tignes;Gare Lyon Part-Dieu;Tignes;380;420;470;440;1250;420;470;550;520;1250
+PARTDIEU;valdisere;Gare Lyon Part-Dieu;Val d'Isère;380;420;470;440;1250;420;470;550;520;1250
+PARTDIEU;lesarcs;Gare Lyon Part-Dieu;Les Arcs;380;420;470;440;1250;420;470;550;520;1250
+PARTDIEU;laplagne;Gare Lyon Part-Dieu;La Plagne;380;420;470;440;1250;420;470;550;520;1250
+PARTDIEU;rosiere;Gare Lyon Part-Dieu;La Rosière;380;420;470;440;1250;420;470;550;520;1250
+PARTDIEU;megeve;Gare Lyon Part-Dieu;Megève;300;350;390;370;1250;400;400;500;480;1250
+PARTDIEU;chamonix;Gare Lyon Part-Dieu;Chamonix;350;390;470;450;1250;400;440;550;520;1250
+PARTDIEU;alpedhuez;Gare Lyon Part-Dieu;Alpe d'Huez;290;290;390;350;1250;300;380;450;420;1250
+PARTDIEU;deuxalpes;Gare Lyon Part-Dieu;Les Deux Alpes;290;290;390;350;1250;300;380;450;420;1250
+PARTDIEU;oisans;Gare Lyon Part-Dieu;Villages de l'Oisans;290;290;390;350;1250;300;380;450;420;1250
+PARTDIEU;serrechevalier;Gare Lyon Part-Dieu;Serre Chevalier;350;400;490;470;1250;400;450;550;530;1250
+PARTDIEU;lyon_ville;Gare Lyon Part-Dieu;Lyon centre-ville;30;50;60;60;;30;50;60;60;
+PARTDIEU;vienne;Gare Lyon Part-Dieu;Vienne;60;80;110;90;250;60;80;110;90;250
+PARTDIEU;saint_etienne;Gare Lyon Part-Dieu;Saint-Étienne;120;140;220;200;;120;140;220;200;
+PARTDIEU;bourg_en_bresse;Gare Lyon Part-Dieu;Bourg-en-Bresse;120;140;220;200;;120;140;220;200;
+PARTDIEU;chambery_ville;Gare Lyon Part-Dieu;Chambéry ville;160;180;260;240;;160;180;260;240;
+PARTDIEU;grenoble_ville;Gare Lyon Part-Dieu;Grenoble ville;160;180;260;240;;160;180;260;240;
+PARTDIEU;valence;Gare Lyon Part-Dieu;Valence;200;240;320;300;;200;240;320;300;
+PARTDIEU;annecy;Gare Lyon Part-Dieu;Annecy;200;240;320;300;;200;240;320;300;
+PARTDIEU;roanne;Gare Lyon Part-Dieu;Roanne;200;240;320;300;;200;240;320;300;
+PARTDIEU;geneve_ville;Gare Lyon Part-Dieu;Genève ville;260;290;450;400;950;260;290;450;400;950
+PARTDIEU;geneve_airport;Gare Lyon Part-Dieu;Genève aéroport;280;300;450;400;950;280;300;450;400;950
+PARTDIEU;dijon;Gare Lyon Part-Dieu;Dijon;390;420;550;500;;390;420;550;500;
+PARTDIEU;marseille_ville;Gare Lyon Part-Dieu;Marseille;650;750;1000;900;1950;650;750;1000;900;1950
+PARTDIEU;paris_ville;Gare Lyon Part-Dieu;Paris;850;1000;1350;1200;2900;850;1000;1350;1200;2900
+PARTDIEU;paris_cdg;Gare Lyon Part-Dieu;Paris CDG / Orly;850;1000;1350;1200;2900;850;1000;1350;1200;2900
+PARTDIEU;st_tropez;Gare Lyon Part-Dieu;Saint-Tropez;800;850;1100;1000;;800;850;1100;1000;
+PARTDIEU;cannes_ville;Gare Lyon Part-Dieu;Cannes;800;850;1100;1000;;800;850;1100;1000;
+LYONCENTRE;courchevel;Lyon centre-ville;Courchevel;390;410;490;440;1290;480;455;530;500;1290
+LYONCENTRE;meribel;Lyon centre-ville;Méribel;390;410;456;430;1290;480;455;530;500;1290
+LYONCENTRE;valthorens;Lyon centre-ville;Val Thorens;390;410;456;430;1290;480;455;530;500;1290
+LYONCENTRE;menuires;Lyon centre-ville;Les Menuires;390;410;456;430;1290;480;455;530;500;1290
+LYONCENTRE;valmorel;Lyon centre-ville;Valmorel;390;410;456;430;1290;480;455;530;500;1290
+LYONCENTRE;tignes;Lyon centre-ville;Tignes;420;460;510;480;1290;460;510;590;560;1290
+LYONCENTRE;valdisere;Lyon centre-ville;Val d'Isère;420;460;510;480;1290;460;510;590;560;1290
+LYONCENTRE;lesarcs;Lyon centre-ville;Les Arcs;420;460;510;480;1290;460;510;590;560;1290
+LYONCENTRE;laplagne;Lyon centre-ville;La Plagne;420;460;510;480;1290;460;510;590;560;1290
+LYONCENTRE;rosiere;Lyon centre-ville;La Rosière;420;460;510;480;1290;460;510;590;560;1290
+LYONCENTRE;megeve;Lyon centre-ville;Megève;340;390;430;410;1290;440;440;540;520;1290
+LYONCENTRE;chamonix;Lyon centre-ville;Chamonix;390;430;510;490;1290;440;480;590;560;1290
+LYONCENTRE;alpedhuez;Lyon centre-ville;Alpe d'Huez;290;310;360;340;1290;340;420;490;460;1290
+LYONCENTRE;deuxalpes;Lyon centre-ville;Les Deux Alpes;290;310;360;340;1290;340;420;490;460;1290
+LYONCENTRE;oisans;Lyon centre-ville;Villages de l'Oisans;290;310;360;340;1290;340;420;490;460;1290
+LYONCENTRE;serrechevalier;Lyon centre-ville;Serre Chevalier;390;440;530;510;1290;440;490;590;570;1290
+GVA;courchevel;Aéroport / Gare Genève (GVA);Courchevel;350;370;450;400;1250;440;440;490;480;1250
+GVA;meribel;Aéroport / Gare Genève (GVA);Méribel;350;340;400;380;1250;440;440;490;480;1250
+GVA;valthorens;Aéroport / Gare Genève (GVA);Val Thorens;350;340;400;380;1250;440;440;490;480;1250
+GVA;menuires;Aéroport / Gare Genève (GVA);Les Menuires;350;340;400;380;1250;440;440;490;480;1250
+GVA;valmorel;Aéroport / Gare Genève (GVA);Valmorel;350;340;400;380;1250;440;440;490;480;1250
+GVA;tignes;Aéroport / Gare Genève (GVA);Tignes;370;400;470;450;1250;400;470;550;520;1250
+GVA;valdisere;Aéroport / Gare Genève (GVA);Val d'Isère;370;400;470;450;1250;400;470;550;520;1250
+GVA;lesarcs;Aéroport / Gare Genève (GVA);Les Arcs;370;400;470;450;1250;400;470;550;520;1250
+GVA;laplagne;Aéroport / Gare Genève (GVA);La Plagne;370;400;470;450;1250;400;470;550;520;1250
+GVA;rosiere;Aéroport / Gare Genève (GVA);La Rosière;370;400;470;450;1250;400;470;550;520;1250
+GVA;megeve;Aéroport / Gare Genève (GVA);Megève;250;200;250;250;;350;300;370;350;
+GVA;chamonix;Aéroport / Gare Genève (GVA);Chamonix;250;200;250;250;;350;300;350;350;
+GVA;alpedhuez;Aéroport / Gare Genève (GVA);Alpe d'Huez;400;400;450;400;1250;425;449;499;479;1250
+GVA;deuxalpes;Aéroport / Gare Genève (GVA);Les Deux Alpes;400;400;450;400;;425;449;499;479;
+GVA;oisans;Aéroport / Gare Genève (GVA);Villages de l'Oisans;400;400;450;400;1250;425;449;499;479;1250
+GVA;serrechevalier;Aéroport / Gare Genève (GVA);Serre Chevalier;450;450;450;450;;450;500;600;550;
+GVA;lyon_ville;Aéroport / Gare Genève (GVA);Lyon centre-ville;300;330;350;350;;300;330;350;350;
+GVA;paris_ville;Aéroport / Gare Genève (GVA);Paris;900;1000;1300;1200;;900;1000;1300;1200;
+GVA;paris_cdg;Aéroport / Gare Genève (GVA);Paris CDG / Orly;900;1000;1300;1200;;900;1000;1300;1200;
+GNB_AIR;courchevel;Aéroport / Gare Grenoble (GNB);Courchevel;325;370;450;400;1250;370;415;490;460;1250
+GNB_AIR;meribel;Aéroport / Gare Grenoble (GNB);Méribel;325;370;416;390;1250;370;415;490;460;1250
+GNB_AIR;valthorens;Aéroport / Gare Grenoble (GNB);Val Thorens;325;370;416;390;1250;370;415;490;460;1250
+GNB_AIR;menuires;Aéroport / Gare Grenoble (GNB);Les Menuires;325;370;416;390;1250;370;415;490;460;1250
+GNB_AIR;valmorel;Aéroport / Gare Grenoble (GNB);Valmorel;325;370;416;390;1250;370;415;490;460;1250
+GNB_AIR;tignes;Aéroport / Gare Grenoble (GNB);Tignes;380;420;470;440;1250;420;470;550;520;1250
+GNB_AIR;valdisere;Aéroport / Gare Grenoble (GNB);Val d'Isère;380;420;470;440;1250;420;470;550;520;1250
+GNB_AIR;lesarcs;Aéroport / Gare Grenoble (GNB);Les Arcs;380;420;470;440;1250;420;470;550;520;1250
+GNB_AIR;laplagne;Aéroport / Gare Grenoble (GNB);La Plagne;380;420;470;440;1250;420;470;550;520;1250
+GNB_AIR;rosiere;Aéroport / Gare Grenoble (GNB);La Rosière;380;420;470;440;1250;420;470;550;520;1250
+GNB_AIR;megeve;Aéroport / Gare Grenoble (GNB);Megève;300;350;390;370;1250;340;400;500;480;1250
+GNB_AIR;chamonix;Aéroport / Gare Grenoble (GNB);Chamonix;350;390;470;450;1250;400;440;550;520;1250
+GNB_AIR;alpedhuez;Aéroport / Gare Grenoble (GNB);Alpe d'Huez;220;250;290;280;1250;249;300;350;330;1250
+GNB_AIR;deuxalpes;Aéroport / Gare Grenoble (GNB);Les Deux Alpes;220;250;280;260;1250;249;300;350;330;1250
+GNB_AIR;oisans;Aéroport / Gare Grenoble (GNB);Villages de l'Oisans;220;250;290;280;1250;249;300;350;330;1250
+GNB_AIR;serrechevalier;Aéroport / Gare Grenoble (GNB);Serre Chevalier;350;400;490;470;1250;400;450;550;530;1250
+GNB_AIR;lyon_ville;Aéroport / Gare Grenoble (GNB);Lyon centre-ville;200;250;280;270;;240;300;336;324;
+GNB_AIR;lyon_airport;Aéroport / Gare Grenoble (GNB);Aéroport Lyon (LYS);160;180;260;240;;160;180;260;240;
+CMF_AIR;courchevel;Aéroport / Gare Chambéry (CMF);Courchevel;200;220;280;250;;300;350;385;366;
+CMF_AIR;meribel;Aéroport / Gare Chambéry (CMF);Méribel;200;220;280;250;;300;350;385;366;
+CMF_AIR;valthorens;Aéroport / Gare Chambéry (CMF);Val Thorens;200;220;280;250;;330;350;385;366;
+CMF_AIR;menuires;Aéroport / Gare Chambéry (CMF);Les Menuires;200;220;280;250;;330;350;385;366;
+CMF_AIR;valmorel;Aéroport / Gare Chambéry (CMF);Valmorel;200;220;280;250;;300;350;385;366;
+CMF_AIR;tignes;Aéroport / Gare Chambéry (CMF);Tignes;250;250;300;280;;320;380;430;400;
+CMF_AIR;valdisere;Aéroport / Gare Chambéry (CMF);Val d'Isère;250;250;300;280;;320;380;430;400;
+CMF_AIR;lesarcs;Aéroport / Gare Chambéry (CMF);Les Arcs;250;250;300;280;;320;380;385;366;
+CMF_AIR;laplagne;Aéroport / Gare Chambéry (CMF);La Plagne;250;250;300;280;;320;380;385;366;
+CMF_AIR;rosiere;Aéroport / Gare Chambéry (CMF);La Rosière;250;250;300;280;;320;380;385;366;
+CMF_AIR;megeve;Aéroport / Gare Chambéry (CMF);Megève;180;180;240;220;;300;300;350;350;
+CMF_AIR;alpedhuez;Aéroport / Gare Chambéry (CMF);Alpe d'Huez;200;200;250;250;;295;300;380;349;
+CMF_AIR;deuxalpes;Aéroport / Gare Chambéry (CMF);Les Deux Alpes;200;200;250;250;;295;300;380;349;
+CMF_AIR;serrechevalier;Aéroport / Gare Chambéry (CMF);Serre Chevalier;250;250;250;250;;300;300;385;366;
+CMF_AIR;geneve_airport;Aéroport / Gare Chambéry (CMF);Aéroport / Gare Genève (GVA);170;220;250;250;;204;264;300;300;
+MEGEVE;courchevel;Megève;Courchevel;;;200;200;;;;350;350;
+COURCHEVEL;megeve;Courchevel;Megève;;;200;200;;;;350;350;
+DEUXALPES;alpedhuez;Les Deux Alpes;Alpe d'Huez;;200;250;225;;;200;250;225;
+ALPEDHUEZ;deuxalpes;Alpe d'Huez;Les Deux Alpes;;200;250;225;;;200;250;225;
+OISANS;alpedhuez;Villages de l'Oisans;Alpe d'Huez;;;;;;;;;;
+ALPEDHUEZ;oisans;Alpe d'Huez;Villages de l'Oisans;;;;;;;;;;
+PARIS;courchevel;Aéroports Paris CDG / Orly;Courchevel;;;2100;1950;;;;2100;1950;
+PARIS;meribel;Aéroports Paris CDG / Orly;Méribel;;;2100;1950;;;;2100;1950;
+PARIS;valthorens;Aéroports Paris CDG / Orly;Val Thorens;;;2100;1950;;;;2100;1950;
+PARIS;menuires;Aéroports Paris CDG / Orly;Les Menuires;;;2100;1950;;;;2100;1950;
+PARIS;valmorel;Aéroports Paris CDG / Orly;Valmorel;;;2100;1950;;;;2100;1950;
+PARIS;tignes;Aéroports Paris CDG / Orly;Tignes;;;2100;1950;;;;2100;1950;
+PARIS;valdisere;Aéroports Paris CDG / Orly;Val d'Isère;;;2100;1950;;;;2100;1950;
+PARIS;lesarcs;Aéroports Paris CDG / Orly;Les Arcs;;;2100;1950;;;;2100;1950;
+PARIS;laplagne;Aéroports Paris CDG / Orly;La Plagne;;;2100;1950;;;;2100;1950;
+PARIS;rosiere;Aéroports Paris CDG / Orly;La Rosière;;;2100;1950;;;;2100;1950;
+PARIS;megeve;Aéroports Paris CDG / Orly;Megève;;;2100;1950;;;;2100;1950;
+PARIS;chamonix;Aéroports Paris CDG / Orly;Chamonix;;;2100;1950;;;;2100;1950;
+PARIS;alpedhuez;Aéroports Paris CDG / Orly;Alpe d'Huez;;;2100;1950;;;;2100;1950;
+PARIS;deuxalpes;Aéroports Paris CDG / Orly;Les Deux Alpes;;;2100;1950;;;;2100;1950;
+PARIS;oisans;Aéroports Paris CDG / Orly;Villages de l'Oisans;;;2100;1950;;;;2100;1950;
+PARIS;serrechevalier;Aéroports Paris CDG / Orly;Serre Chevalier;;;2100;1950;;;;2100;1950;
+COTEAZUR;courchevel;Nice / Cannes / Monaco;Courchevel;;;1450;1300;;;;1450;1300;
+COTEAZUR;meribel;Nice / Cannes / Monaco;Méribel;;;1450;1300;;;;1450;1300;
+COTEAZUR;valthorens;Nice / Cannes / Monaco;Val Thorens;;;1450;1300;;;;1450;1300;
+COTEAZUR;menuires;Nice / Cannes / Monaco;Les Menuires;;;1450;1300;;;;1450;1300;
+COTEAZUR;valmorel;Nice / Cannes / Monaco;Valmorel;;;1450;1300;;;;1450;1300;
+COTEAZUR;tignes;Nice / Cannes / Monaco;Tignes;;;1450;1300;;;;1450;1300;
+COTEAZUR;valdisere;Nice / Cannes / Monaco;Val d'Isère;;;1450;1300;;;;1450;1300;
+COTEAZUR;lesarcs;Nice / Cannes / Monaco;Les Arcs;;;1450;1300;;;;1450;1300;
+COTEAZUR;laplagne;Nice / Cannes / Monaco;La Plagne;;;1450;1300;;;;1450;1300;
+COTEAZUR;rosiere;Nice / Cannes / Monaco;La Rosière;;;1450;1300;;;;1450;1300;
+COTEAZUR;megeve;Nice / Cannes / Monaco;Megève;;;1450;1300;;;;1450;1300;
+COTEAZUR;chamonix;Nice / Cannes / Monaco;Chamonix;;;1450;1300;;;;1450;1300;
+COTEAZUR;alpedhuez;Nice / Cannes / Monaco;Alpe d'Huez;;;1450;1300;;;;1450;1300;
+COTEAZUR;deuxalpes;Nice / Cannes / Monaco;Les Deux Alpes;;;1450;1300;;;;1450;1300;
+COTEAZUR;oisans;Nice / Cannes / Monaco;Villages de l'Oisans;;;1450;1300;;;;1450;1300;
+COTEAZUR;serrechevalier;Nice / Cannes / Monaco;Serre Chevalier;;;1450;1300;;;;1450;1300;
