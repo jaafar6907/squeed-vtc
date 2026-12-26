@@ -95,9 +95,9 @@ GVA;laplagne;Aéroport / Gare Genève (GVA);La Plagne;370;400;470;450;1250;400;4
 GVA;rosiere;Aéroport / Gare Genève (GVA);La Rosière;370;400;470;450;1250;400;470;550;520;1250
 GVA;megeve;Aéroport / Gare Genève (GVA);Megève;250;200;250;250;;350;300;370;350;
 GVA;chamonix;Aéroport / Gare Genève (GVA);Chamonix;250;200;250;250;;350;300;350;350;
-GVA;alpedhuez;Aéroport / Gare Genève (GVA);Alpe d'Huez;400;400;450;400;1250;425;449;499;479;1250
-GVA;deuxalpes;Aéroport / Gare Genève (GVA);Les Deux Alpes;400;400;450;400;;425;449;499;479;
-GVA;oisans;Aéroport / Gare Genève (GVA);Villages de l'Oisans;400;400;450;400;1250;425;449;499;479;1250
+GVA;alpedhuez;Aéroport / Gare Genève (GVA);Alpe d'Huez;400;400;499;450;1250;425;449;499;479;1250
+GVA;deuxalpes;Aéroport / Gare Genève (GVA);Les Deux Alpes;400;400;499;450;;425;449;499;479;
+GVA;oisans;Aéroport / Gare Genève (GVA);Villages de l'Oisans;400;400;499;450;1250;425;449;499;479;1250
 GVA;serrechevalier;Aéroport / Gare Genève (GVA);Serre Chevalier;450;450;450;450;;450;500;600;550;
 GVA;lyon_ville;Aéroport / Gare Genève (GVA);Lyon centre-ville;300;330;350;350;;300;330;350;350;
 GVA;paris_ville;Aéroport / Gare Genève (GVA);Paris;900;1000;1300;1200;;900;1000;1300;1200;
