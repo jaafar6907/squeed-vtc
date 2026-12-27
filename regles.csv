@@ -76,6 +76,8 @@ prix_min_jour;2026-12-05;LYS PARTDIEU LYONCENTRE;alpedhuez oisans deuxalpes;;;;;
 prix_min_jour;2026-12-12;LYS PARTDIEU LYONCENTRE;alpedhuez oisans deuxalpes;;;;;
 prix_min_jour;2026-12-19;GNB_AIR GNB_TRAIN;;;;;;
 prix_min_jour;2026-12-26;;;;;;;
+# 2 janvier : Genève <-> Megève / Chamonix au moins le prix d'un samedi normal (puis +10 % du jour)
+prix_min_jour;2027-01-02;GVA;megeve chamonix;;450;550;500;
 prix_min_jour;2027-01-02;;;;;;;
 prix_min_jour;2027-02-06;;;;;;;
 prix_min_jour;2027-02-13;;;;;;;
