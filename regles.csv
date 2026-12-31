@@ -124,9 +124,10 @@ hausse_jour;2027-02-27;30
 hausse_jour;2027-03-06;30
 hausse_jour;2026-12-26;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
 hausse_jour;2026-12-27;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
-# 2 janvier : très forte demande : 10 % puis +30 % = +43 %
-hausse_jour;2027-01-02;43;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
-hausse_jour;2027-01-03;10;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
+# 2 janvier : très forte demande : 10 %, +30 %, puis encore +30 % = +85,9 %
+hausse_jour;2027-01-02;85.9;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
+# 3 janvier : 10 % puis +20 % = +32 %
+hausse_jour;2027-01-03;32;courchevel meribel valthorens menuires valmorel tignes valdisere lesarcs laplagne rosiere megeve chamonix alpedhuez deuxalpes oisans serrechevalier
 prix_jour;samedi;GVA;alpedhuez deuxalpes oisans;;490;580;530;
 majoration_veille;20
 prix_jour;samedi;GNB_AIR GNB_TRAIN;alpedhuez deuxalpes oisans;;380;480;450;
