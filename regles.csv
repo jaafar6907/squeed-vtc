@@ -70,6 +70,9 @@ remise_jour;2026-12-05;15;deuxalpes
 remise_jour;2026-12-12;15;deuxalpes
 remise_jour;2027-03-20;20;alpedhuez oisans deuxalpes
 remise_jour;2027-03-27;20;alpedhuez oisans deuxalpes
+# Dimanches : Lyon, Grenoble, Genève -> stations lointaines (pas Alpe d'Huez, Deux Alpes, Oisans) : minimum 450 / 490 / 550 (Éco / Vito / V-Class) ; Lyon Part-Dieu +40 €
+prix_min_jour;dimanche;PARTDIEU;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix serrechevalier;;490;590;530;
+prix_min_jour;dimanche;LYS GNB_AIR GNB_TRAIN GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix serrechevalier;;450;550;490;
 prix_min_jour;2026-12-27;GVA LYS GNB_AIR CMF_AIR BRON BRON_AIR;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;470;450;
 prix_min_jour;2027-01-03;GVA;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;450;550;500;
 prix_min_jour;2027-01-03;GVA LYS GNB_AIR CMF_AIR BRON BRON_AIR;courchevel meribel valthorens menuires tignes valdisere lesarcs laplagne rosiere valmorel megeve chamonix alpedhuez oisans deuxalpes serrechevalier;;400;470;450;
